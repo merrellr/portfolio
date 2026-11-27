@@ -573,6 +573,66 @@
           </div>
         </div>
 
+        <!-- ================= Maker & family products ================= -->
+        <div class="org-group" data-group>
+          <header><h3>Maker &amp; family products</h3><span class="muted mono" style="font-size:13px">Product Advisory · Built by me</span><p>Products that help kids and families make real things, designed to be simple enough for a child and trustworthy enough for a parent.</p></header>
+          <div class="case-list">
+
+            <details class="card case" id="buildnest" data-tags="built" data-ask="BuildNest: a 3D design studio for kids and families" data-kind="Case study" data-keywords="buildnest 3d printing design studio kids children families parents stem steam education classroom makerspace library stl export watertight slicer cura prusaslicer bambu web worker webassembly wasm manifold react three fiber accessibility touch">
+              <summary>
+                <div>
+                  <div class="meta">Product Advisory · 2026 · Built by me · In active build</div>
+                  <h3>BuildNest: a 3D design studio kids can print from</h3>
+                  <p>A browser-based studio where a child shapes and colors a 3D model in millimeters, then exports a print-ready STL in one tap. No account, nothing to install.</p>
+                  <div class="tags"><span class="tag accent">Built by me</span><span class="tag">3D printing</span><span class="tag">Kids &amp; families</span><span class="tag">STEM learning</span><span class="tag">WebAssembly</span></div>
+                </div>
+                <img class="case-thumb" src="assets/img/previews/buildnest-studio.webp" alt="" width="1600" height="1000" loading="lazy">
+                <span class="plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="case-body">
+                <div>
+                  <h4>Challenge</h4>
+                  <p>Plenty of families now own a 3D printer, but getting from "I want to make something" to a file the printer accepts still means adult CAD tools, confusing units and files that fail in the slicer. Kids lose interest before the first print, and parents can't easily tell whether a design will actually print.</p>
+                </div>
+                <div>
+                  <h4>Approach</h4>
+                  <ul>
+                    <li><b>Real units from the start:</b> width, depth and height in millimeters on a true 220 × 220 mm build plate, with a live size readout, so children learn measurement while they design.</li>
+                    <li><b>Any color, their name for it:</b> five one-tap colors, a full color picker with a checked hex code, a name for each color ("Grape Pop") and up to five saved favorites kept on the device.</li>
+                    <li><b>Print-ready in one tap:</b> Export STL builds a watertight solid in millimeters, sitting flat on the plate, so it opens straight in Cura, PrusaSlicer or Bambu Studio. Every export is checked for holes before download.</li>
+                    <li><b>A smooth screen, even mid-export:</b> the geometry engine (Manifold, compiled to WebAssembly) runs in a background worker, so the 3D view never freezes on a tablet.</li>
+                    <li><b>A guide for kids and grown-ups:</b> a four-step welcome tour on the first visit, with one line for the child and a "For grown-ups" note on each step, and a "Show me where" button that points to the real control.</li>
+                    <li><b>Built for small hands:</b> touch targets at least 48 px tall, high-contrast text, full keyboard support, and layouts tested at phone and laptop widths.</li>
+                    <li><b>Room to grow:</b> Voxel Modder, Papercraft and Quests are planned as further modules in the same studio.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Use cases</h4>
+                  <ul>
+                    <li><b>A family's first print:</b> a parent and child design a desk buddy or a sized storage block together and print it the same afternoon.</li>
+                    <li><b>Classrooms and STEM clubs:</b> a measurement lesson students can hold. Predict how big 60 mm is, design it, print it and check.</li>
+                    <li><b>Libraries and makerspaces:</b> a walk-up station where a visitor makes a printable file in minutes, with no accounts or installs to manage.</li>
+                    <li><b>Homeschool and holiday projects:</b> one colored part per child, each named and saved, ready for the family printer.</li>
+                  </ul>
+                  <h4 style="margin-top:20px">Where it is</h4>
+                  <p>The 3D Studio module works end to end: design, color, guided tour and watertight STL export. Each release is checked in a real browser at phone and laptop widths under the production security rules. Launching soon at buildnest.productadvisory.co. I'll add results here once families are using it, rather than estimate them now.</p>
+                  <!-- Add back at launch: <div class="btn-row"><a class="btn" href="https://buildnest.productadvisory.co/" target="_blank" rel="noopener">Try BuildNest ↗<span class="sr-only"> (opens buildnest.productadvisory.co in a new tab)</span></a></div> -->
+                </div>
+                <div class="app-shots">
+                  <h4>Inside the studio</h4>
+                  <div class="shot-grid">
+                    <a class="shot" href="assets/img/previews/buildnest-studio.webp" target="_blank" rel="noopener"><img src="assets/img/previews/buildnest-studio.webp" alt="Screenshot of BuildNest. A purple block named Grape Pop, 60 by 40 by 70 millimeters, on a gridded build plate, with the size and color controls and a saved STL file" width="1600" height="1000" loading="lazy"><span><b>Design and export</b>Size in millimeters, a named color, and a print-ready STL.</span><span class="sr-only"> (opens the full image in a new tab)</span></a>
+                    <a class="shot" href="assets/img/previews/buildnest-color.webp" target="_blank" rel="noopener"><img src="assets/img/previews/buildnest-color.webp" alt="Screenshot of BuildNest. The color controls: quick colors, a color picker with a hex code, a color name, and four saved My colors" width="1600" height="1000" loading="lazy"><span><b>Any color</b>Quick colors, a full picker, names and saved favorites.</span><span class="sr-only"> (opens the full image in a new tab)</span></a>
+                    <a class="shot" href="assets/img/previews/buildnest-tour.webp" target="_blank" rel="noopener"><img src="assets/img/previews/buildnest-tour.webp" alt="Screenshot of BuildNest. Step 2 of the welcome tour, Shape and Size, with a line for kids and a note for grown-ups" width="1600" height="1000" loading="lazy"><span><b>Welcome tour</b>Four steps, with a note for grown-ups on each.</span><span class="sr-only"> (opens the full image in a new tab)</span></a>
+                    <a class="shot" href="assets/img/previews/buildnest-phone.webp" target="_blank" rel="noopener"><img src="assets/img/previews/buildnest-phone.webp" alt="Screenshot of BuildNest on a phone. A green block named Lime Fizz with the size controls below" width="780" height="1688" loading="lazy"><span><b>On a phone or tablet</b>Big touch targets and drag-to-spin 3D.</span><span class="sr-only"> (opens the full image in a new tab)</span></a>
+                  </div>
+                  <p class="shots-note">Screens are from the working build. Color names are examples.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
         <!-- ================= Toolkits ================= -->
         <div class="org-group" data-group>
           <header><h3>Toolkits</h3><span class="muted mono" style="font-size:13px">Product Advisory · Built by me</span><p>Free decision tools I designed from real product work and use with clients. Each one comes with a worked example, so no one starts from a blank page, a 60-second click-through tour, and a PDF or spreadsheet version. Signed in to Product Advisory Learning, the same tools save to your account, and the scorecard can be scored as a team (see the learning platform above).</p></header>
