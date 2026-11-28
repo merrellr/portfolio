@@ -37,7 +37,7 @@ as `work.html#id`), and `clean()` turns those into links.
 
 `assets/js/prefs.js` runs in the `<head>` of every page, before anything is drawn. It reads the visitor's choices
 from local storage and sets attributes on `<html>`: `data-style` (editorial, boardroom or lab), `data-accent`,
-`data-text`, `data-density`, `data-motion` and `data-lens`. `site.css` does the rest with custom properties, with
+`data-text`, `data-density`, `data-motion` and `data-lens` (the home page persona). `site.css` does the rest with custom properties, with
 light and dark versions of each style and accent. The "Who's visiting?" lens shows a matching "Start here" card on
 the home page. New pages must include `<script src="assets/js/prefs.js"></script>` right after the stylesheet.
 
@@ -53,7 +53,8 @@ their own (a bar at the bottom offers both). Links that only set `lens` show no 
 
 | Link | What it does |
 | --- | --- |
-| `/?lens=recruiter` | Opens with the recruiter "Start here" card (also `hiring`, `product`) |
+| `/?persona=search` | Opens the home page tailored for executive search and recruiters |
+| `/?persona=founders` | Opens the home page tailored for founders and CEOs (an unknown value opens the default view; old `?lens=recruiter` links still work) |
 | `/?style=lab&accent=plum&mode=dark` | A shared look (`style`, `accent`, `text`, `density`, `motion`, `mode`) |
 | `/?ask=Has he integrated with Epic` | Scrolls to Ask and answers that question |
 
@@ -127,3 +128,17 @@ To go live on the custom domain:
 1. At the DNS provider for `productadvisory.co`, change the `portfolio` record to a `CNAME` pointing to `merrellr.github.io`.
 2. In Settings → Pages → Custom domain, enter `portfolio.productadvisory.co` and save. GitHub commits a `CNAME` file.
 3. Once the certificate is issued, tick **Enforce HTTPS**.
+
+## Persona: who the home page is tailored for
+
+The home page has three versions: the default, **Executive Search & Recruiters** (`search`) and **Founders & CEOs**
+(`founders`). Visitors pick one with the pills under the hero, the choice is saved in their browser, and a link with
+`?persona=search` or `?persona=founders` opens the page that way (the pill row also has "Copy a link to this view").
+
+- Text that changes (hero introduction, its buttons, the numbers strip) is written in `index.html`, one version per
+  persona, marked `data-for="default|search|founders"`. CSS shows only the matching one, so nothing flashes on load.
+- The case study order, the two highlighted "How I work" habits and the five Ask questions are in `PERSONA_CONFIG`
+  at the top of the persona section of `assets/js/site.js`.
+- GA events: `pref_change` (pref `lens`), `persona_link_open` (a visit that arrived on a tailored link) and
+  `persona_link_copy`.
+- Copy rule for this page: no dashes in visible text (no hyphens, en dashes or em dashes).

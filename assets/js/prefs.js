@@ -5,7 +5,9 @@
 
    Shared looks: any page URL can carry readable settings, e.g.
      ?style=lab&accent=plum&mode=dark      a look someone shared
-     ?lens=recruiter                       open with the recruiter card
+     ?persona=search  or  ?persona=founders  open the home page tailored for
+                                           executive search or for founders and CEOs
+                                           (stored as "lens"; old ?lens=recruiter links still work)
    They apply for this visit only (sessionStorage) until the visitor
    chooses to keep them; site.js shows the Keep / Use my own bar.
    ================================================================ */
@@ -27,7 +29,7 @@
     text: ["s", "m", "l", "xl"],
     density: ["comfortable", "compact"],
     motion: ["full", "reduced"],
-    lens: ["", "recruiter", "hiring", "product"],
+    lens: ["", "search", "founders"],   // who the home page is tailored for (site.js PERSONA_CONFIG)
     format: ["read", "listen", "watch"]   // how they like Product+ articles; productadvisory.co reads it from the shared cookie
   };
   var MODES = ["light", "dark"];
@@ -40,8 +42,11 @@
   function set(store, key, val) {
     try { if (val === null) window[store].removeItem(key); else window[store].setItem(key, val); } catch (e) { /* storage blocked */ }
   }
+  // Earlier audience names, from saved preferences and old links, mapped to today's personas.
+  var LEGACY_LENS = { recruiter: "search", hiring: "search", product: "", "default": "" };
   function clean(p) {
     var out = {};
+    if (p && p.lens in LEGACY_LENS) p.lens = LEGACY_LENS[p.lens];
     Object.keys(DEFAULTS).forEach(function (k) { out[k] = p && CHOICES[k].indexOf(p[k]) > -1 ? p[k] : DEFAULTS[k]; });
     return out;
   }
@@ -166,7 +171,7 @@
   /** A link to this site with the given look, leaving out anything at its default. */
   function shareUrl(p, m, base) {
     var u = new URL(base || "./", location.href);
-    Object.keys(DEFAULTS).forEach(function (k) { if (p[k] && p[k] !== DEFAULTS[k]) u.searchParams.set(k, p[k]); });
+    Object.keys(DEFAULTS).forEach(function (k) { if (p[k] && p[k] !== DEFAULTS[k]) u.searchParams.set(k === "lens" ? "persona" : k, p[k]); });
     if (m) u.searchParams.set("mode", m);
     return u.toString();
   }
@@ -177,7 +182,16 @@
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { return; }
     var found = {}, any = false, m = "";
+    // ?persona= is the shareable name for the lens. An unknown value is ignored, so the page opens in its default view.
+    ["persona", "lens"].forEach(function (name) {
+      if (!q.has(name)) return;
+      var v = q.get(name);
+      if (v in LEGACY_LENS) v = LEGACY_LENS[v];
+      if (CHOICES.lens.indexOf(v) > -1) { found.lens = v; any = true; }
+      q.delete(name);
+    });
     Object.keys(DEFAULTS).forEach(function (k) {
+      if (k === "lens") return;
       if (q.has(k) && CHOICES[k].indexOf(q.get(k)) > -1) { found[k] = q.get(k); any = true; q.delete(k); }
     });
     if (q.has("mode") && MODES.indexOf(q.get("mode")) > -1) { m = q.get("mode"); any = true; q.delete("mode"); }

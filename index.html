@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=04312ab8">
-<script src="/assets/js/prefs.js?v=e9649920"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=c1572f7b">
+<script src="/assets/js/prefs.js?v=58d8792d"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Robert Merrell","jobTitle":"VP of Product & Portfolio Operations","worksFor":{"@type":"Organization","name":"NAHQ"},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL"},"url":"https://portfolio.productadvisory.co/","sameAs":["https://www.linkedin.com/in/robertmerrell/","https://github.com/merrellr"]}
 </script>
-<script src="/assets/js/site.js?v=5aa0616c" defer></script>
+<script src="/assets/js/site.js?v=5f520419" defer></script>
 <script src="/assets/js/consent.js?v=d8d885b5"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-62QKHPVHCM"></script>
@@ -52,7 +52,7 @@
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" data-action="palette" aria-label="Open command menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="k-hint"><kbd class="mod-key">⌘</kbd> <kbd>K</kbd></span></button>
-      <a class="icon-btn" href="/preferences" aria-label="Make it yours: change how this site looks" title="Make it yours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a>
+      <a class="icon-btn" href="/preferences" aria-label="Tailor view: change how this site looks" title="Tailor view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a>
       <button class="icon-btn" data-action="theme" aria-label="Toggle light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg></button>
       <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -66,56 +66,36 @@
     <div class="wrap">
       <div class="eyebrow"><span class="dot"></span>Healthcare product executive · Chicago</div>
       <h1>Healthcare products that <em>move the numbers.</em></h1>
-      <p class="lede">I'm Robert Merrell. I've spent 26 years in product, 22 of them full time in healthcare, leading product, data and AI strategy across health systems, payers, life sciences, diagnostics and digital health. I've built two product organizations from the ground up. What I love most is building: finding the real problem with the people who have it, and shipping something that changes the numbers.</p>
-      <div class="btn-row">
-        <a class="btn" href="/work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="/resume">Resume</a>
-        <a class="btn ghost" href="#ask" data-action="ask">Ask about my experience</a>
+      <div class="persona-area" data-persona-area>
+        <p class="lede" data-for="default">I'm Robert Merrell. I've spent 26 years in product, 22 of them full time in healthcare, leading product, data and AI strategy across health systems, payers, life sciences, diagnostics and digital health. I've built two product organizations from the ground up. What I love most is building: finding the real problem with the people who have it, and shipping something that changes the numbers.</p>
+        <p class="lede" data-for="search">I'm Robert Merrell, a healthcare product executive with 26 years in product, 22 of them full time in healthcare. I've twice served as Head of Product on an executive leadership team (ELT), at Vynca and the American Hospital Association, and built two healthcare product organizations from scratch. I bring P&amp;L and portfolio ownership at enterprise scale, and today I lead a portfolio of 200+ learning assets, 6 certifications and 4 programs at NAHQ.</p>
+        <p class="lede" data-for="founders">I'm Robert Merrell. I take healthcare products from zero to one: finding the real problem with the people who have it, then turning complex clinical and EMR data into commercial revenue, from $900K to $33M+ at Vynca. I still build hands on with Claude Code, LLMs and semantic data layers, and the AI analytics platform I led at Lucem Health cut life science partner implementation from 8 weeks to 1.</p>
+        <div class="btn-row" data-for="default">
+          <a class="btn" href="/work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/assets/Robert-Merrell-Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+        </div>
+        <div class="btn-row" data-for="search">
+          <a class="btn" href="/assets/Robert-Merrell-Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+          <a class="btn ghost" href="/one-pager">One pager</a>
+          <a class="btn ghost" href="#ask" data-action="ask">Ask about my experience</a>
+        </div>
+        <div class="btn-row" data-for="founders">
+          <a class="btn" href="/work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/contact?reason=advisory">Start a conversation</a>
+          <a class="btn ghost" href="#ask" data-action="ask">Ask about my experience</a>
+        </div>
+      </div>
+
+      <div class="persona no-print" role="group" aria-labelledby="persona-label">
+        <span class="persona-label" id="persona-label">Tailor this page for:</span>
+        <div class="persona-pills">
+          <button type="button" class="chip persona-pill" data-lens="search" aria-pressed="false">Executive Search &amp; Recruiters</button>
+          <button type="button" class="chip persona-pill" data-lens="founders" aria-pressed="false">Founders &amp; CEOs</button>
+          <button type="button" class="chip persona-reset" data-lens="" aria-pressed="false">Default view</button>
+        </div>
+        <button type="button" class="linklike persona-share" data-action="copy-persona">Copy a link to this view</button>
       </div>
       <p class="k-line no-print">Tip: press <kbd class="mod-key">⌘</kbd> <kbd>K</kbd> to jump anywhere on the site, or <a href="/preferences">make it yours</a>.</p>
-
-      <div class="lens no-print">
-        <div class="lens-pick">
-          <span>Who's visiting?</span>
-          <button type="button" class="chip" data-lens="recruiter">Recruiter</button>
-          <button type="button" class="chip" data-lens="hiring">Hiring manager</button>
-          <button type="button" class="chip" data-lens="product">Product manager</button>
-        </div>
-
-        <div class="card lens-card" data-lens-card="recruiter">
-          <div class="lens-top"><span class="eyebrow">Start here · for recruiters</span><button type="button" class="lens-change" data-lens="">Change</button></div>
-          <h3>The 30-second version</h3>
-          <ul>
-            <li><b>Status:</b> Not actively looking, but always glad to talk about building something new, rethinking a workflow, or bringing fresh innovation to healthcare</li>
-            <li><b>Based in:</b> Chicago, IL, open to onsite or remote</li>
-            <li><b>Experience:</b> 26 years in product, 22 full time in healthcare. Head of Product and executive team member at Vynca and the American Hospital Association</li>
-            <li><b>Recent:</b> NAHQ (now), Lucem Health, Invitae, Vynca</li>
-          </ul>
-          <div class="btn-row"><a class="btn" href="/assets/Robert-Merrell-Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a><a class="btn ghost" href="/contact?reason=hiring">Send a message</a><a class="btn ghost" href="#" data-action="copy-email">Copy email</a></div>
-        </div>
-
-        <div class="card lens-card" data-lens-card="hiring">
-          <div class="lens-top"><span class="eyebrow">Start here · for hiring managers</span><button type="button" class="lens-change" data-lens="">Change</button></div>
-          <h3>Where I'd start if I were you</h3>
-          <ul>
-            <li><b>Commercial results:</b> $33M+ revenue at Vynca, 50 to 800+ hospital clients at Allscripts, $10M+ new annual revenue from Lucem Health market expansions</li>
-            <li><b>AI that shipped:</b> patient matching at 95% accuracy, payer-aware ordering, LLM-written appeals, natural-language analytics</li>
-            <li><b>Organizations built:</b> Head of Product twice, building the team from scratch</li>
-          </ul>
-          <div class="btn-row"><a class="btn" href="/work?filter=ai">AI case studies</a><a class="btn ghost" href="#principles">How I work</a><a class="btn ghost" href="/contact?reason=hiring">Send a message</a></div>
-        </div>
-
-        <div class="card lens-card" data-lens-card="product">
-          <div class="lens-top"><span class="eyebrow">Start here · for fellow PMs</span><button type="button" class="lens-change" data-lens="">Change</button></div>
-          <h3>Steal what's useful</h3>
-          <ul>
-            <li><b>Find your level:</b> a free PM + AI skills assessment that points you to the right learning</li>
-            <li><b>Frameworks:</b> seven competencies, four tiers, and the models I teach</li>
-            <li><b>Writing:</b> AI agents, AI enablement, pricing and product strategy</li>
-          </ul>
-          <div class="btn-row"><a class="btn" href="https://assessment.productadvisory.co/" target="_blank" rel="noopener">Take the assessment ↗</a><a class="btn ghost" href="/writing#framework">Frameworks</a><a class="btn ghost" href="/writing#articles">Articles</a></div>
-        </div>
-      </div>
 
       <svg class="pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path class="grid" d="M0 100H1200"/>
@@ -126,14 +106,28 @@
     </div>
   </section>
 
-  <!-- Stats -->
-  <div class="wrap" data-ask="Impact in numbers" data-kind="Home">
-    <div class="stats" role="list">
-            <div class="stat" role="listitem"><b data-count="33" data-prefix="$" data-suffix="M+">$33M+</b><span>revenue driven at Vynca as Head of Product</span></div>
-      <div class="stat" role="listitem"><b data-count="95" data-suffix="%">95%</b><span>accuracy for an AI patient-matching engine across fragmented systems</span></div>
-      <div class="stat" role="listitem"><b>5–10+</b><span>years earlier identification of high-risk patients, across 12 diseases</span></div>
+  <!-- Stats: one strip per persona (default, search, founders) -->
+  <div class="wrap persona-area" data-persona-area data-ask="Impact in numbers" data-kind="Home">
+    <div class="stats" role="list" data-for="default">
+      <div class="stat" role="listitem"><b data-count="33" data-prefix="$" data-suffix="M+">$33M+</b><span>revenue driven at Vynca as Head of Product</span></div>
+      <div class="stat" role="listitem"><b data-count="95" data-suffix="%">95%</b><span>accuracy for an AI patient matching engine across fragmented systems</span></div>
+      <div class="stat" role="listitem"><b>5 to 10+</b><span>years earlier identification of high risk patients, across 12 diseases</span></div>
       <div class="stat" role="listitem"><b data-count="800" data-suffix="+">800+</b><span>hospital clients at Allscripts (ECIN), up from 50</span></div>
       <div class="stat" role="listitem"><b data-count="22" data-suffix=" yrs">22 yrs</b><span>full time in healthcare, out of 26 years of experience</span></div>
+    </div>
+    <div class="stats" role="list" data-for="search">
+      <div class="stat" role="listitem"><b data-count="33" data-prefix="$" data-suffix="M+">$33M+</b><span>revenue driven at Vynca as Head of Product</span></div>
+      <div class="stat" role="listitem"><b>2×</b><span>Head of Product on an executive leadership team (ELT), at Vynca and the AHA</span></div>
+      <div class="stat" role="listitem"><b data-count="800" data-suffix="+">800+</b><span>hospital clients at Allscripts (ECIN), up from 50</span></div>
+      <div class="stat" role="listitem"><b data-count="22" data-suffix=" yrs">22 yrs</b><span>full time in healthcare, out of 26 years of experience</span></div>
+      <div class="stat" role="listitem"><b data-count="95" data-suffix="%">95%</b><span>accuracy for an AI patient matching engine across fragmented systems</span></div>
+    </div>
+    <div class="stats" role="list" data-for="founders">
+      <div class="stat" role="listitem"><b>1 wk</b><span>life science partner implementation with real time AI analytics, down from 8 weeks</span></div>
+      <div class="stat" role="listitem"><b data-count="95" data-suffix="%">95%</b><span>accuracy for an AI patient matching engine across fragmented systems</span></div>
+      <div class="stat" role="listitem"><b>5 to 10+</b><span>years earlier identification of high risk patients, across 12 diseases</span></div>
+      <div class="stat" role="listitem"><b data-count="33" data-prefix="$" data-suffix="M+">$33M+</b><span>revenue at Vynca, grown from $900K while I led product</span></div>
+      <div class="stat" role="listitem"><b data-count="3">3</b><span>products I designed and built myself, one already live</span></div>
     </div>
   </div>
 
@@ -153,12 +147,12 @@
         <li data-ask="Founder of Product Advisory" data-kind="Home">
           <span class="when">2021 →</span>
           <div><b>Founder, Product Advisory</b>
-          <p>A fractional CPO practice. I advise healthcare and SaaS teams on product strategy, and I build tools for product managers, including an AI-graded skills assessment and learning platform.</p></div>
+          <p>A fractional CPO practice. I advise healthcare and SaaS teams on product strategy, and I build tools for product managers, including an AI graded skills assessment and learning platform.</p></div>
         </li>
-        <li data-ask="Building from the outside in" data-kind="Home">
-          <span class="when">Next</span>
-          <div><b>Building from the outside in</b>
-          <p>I'm not actively looking, but I'm always up for a conversation about building something new. I do my best work from the outside in: getting close to the people who use a product, listening to their feedback, and turning it into innovation that makes a real difference. <a href="/contact">Let's talk.</a></p></div>
+        <li data-ask="Select advisory and board work" data-kind="Home">
+          <span class="when">Ongoing</span>
+          <div><b>Select Advisory &amp; Board Work · Building from the outside in</b>
+          <p>Alongside leading product at NAHQ, I partner with select boards, founders, and executive teams solving complex healthcare product, data, and AI challenges. I do my best work from the outside in: getting close to the people who use a product, listening to their feedback, and turning it into commercial momentum. <a href="/contact">Let's talk.</a></p></div>
         </li>
       </ul>
     </div>
@@ -173,11 +167,12 @@
         <p>Two I built myself, one that put AI in front of clinicians, and one that turned messy data into revenue.</p>
       </div>
 
-      <article class="card feature reveal" data-ask="Product AI Assessment & Learning Platform" data-kind="Case study">
+      <div class="feature-list persona-area" data-persona-area data-feature-list>
+      <article class="card feature reveal" data-key="assessment" data-ask="Product AI Assessment & Learning Platform" data-kind="Case study">
         <div class="body">
-          <div class="meta">Product Advisory · Built by me · 2025–26</div>
-          <h3>An AI-graded skills assessment and learning platform</h3>
-          <p>A self-assessment for product managers that measures five core product competencies plus individual and organizational AI fluency. It sends each person to learning content matched to their level. I designed and built it myself with Claude Code: AI grading of free-text scenario answers with daily limits, a course platform that resumes where you left off, a team skills heat map and assignments for leaders, decision tools teams can score together, every lesson read aloud, and an owner console with funnel analytics.</p>
+          <div class="meta">Product Advisory · Built by me · Since 2025</div>
+          <h3>An AI graded skills assessment and learning platform</h3>
+          <p>A self assessment for product managers that measures five core product competencies plus individual and organizational AI fluency. It sends each person to learning content matched to their level. I designed and built it myself with Claude Code: AI grading of free text scenario answers with daily limits, a course platform that resumes where you left off, a team skills heat map and assignments for leaders, decision tools teams can score together, every lesson read aloud, and an owner console with funnel analytics.</p>
           <div class="tags"><span class="tag accent">Built by me</span><span class="tag">AI grading</span><span class="tag">AI coach</span><span class="tag">Firebase</span><span class="tag">Lean architecture</span></div>
           <div class="btn-row" style="margin-top:22px">
             <a class="btn" href="https://assessment.productadvisory.co/" target="_blank" rel="noopener">Take the assessment ↗</a>
@@ -198,11 +193,11 @@
         </div>
       </article>
 
-      <article class="card feature reveal" style="margin-top:20px" data-ask="Datum: AI reporting you can check" data-kind="Case study">
+      <article class="card feature reveal" data-key="datum" data-ask="Datum: AI reporting you can check" data-kind="Case study">
         <div class="body">
           <div class="meta">Product Advisory · Built by me</div>
           <h3>Datum: AI reporting where every number can be checked</h3>
-          <p>An AI-first reporting product that lets business users ask their own questions of the data, with the organization's governance built in: one agreed definition per metric, the SQL behind every answer, and AI summaries checked number by number. Role-based AI agents, goals, alerts, email and Teams updates, and a connector so a company's own Claude or Copilot can use its data, with each client's data kept completely separate.</p>
+          <p>An AI first reporting product that lets business users ask their own questions of the data, with the organization's governance built in: one agreed definition per metric, the SQL behind every answer, and AI summaries checked number by number. Role based AI agents, goals, alerts, email and Teams updates, and a connector so a company's own Claude or Copilot can use its data, with each client's data kept completely separate.</p>
           <div class="tags"><span class="tag accent">Built by me</span><span class="tag">AI analytics</span><span class="tag">Semantic layer</span><span class="tag">AI agents</span></div>
           <div class="btn-row" style="margin-top:22px">
             <a class="btn" href="/work#datum">Case study</a>
@@ -221,21 +216,39 @@
         </div>
       </article>
 
-      <div class="grid two" style="margin-top:20px">
-        <a class="card reveal" href="/work#ai-analytics" data-ask="AI-powered data & analytics platform" data-kind="Case study">
-          <span class="go">↗</span>
+      <article class="card feature feature-enterprise reveal" data-key="lucem" data-ask="AI powered data and analytics platform" data-kind="Case study">
+        <div class="body">
           <div class="meta">Lucem Health · AI · Data &amp; analytics</div>
-          <h3>Natural-language questions over EMR data</h3>
-          <p>An analytics platform that combines large and small language models with agents, so internal and external users can ask plain-English questions of EMR data and get answers in real time, instead of waiting 4 to 8 weeks for each new visualization. Partner implementation fell from eight weeks to one.</p>
-          <div class="metric-row"><div class="metric"><b>8 wk → 1</b><span>life-science partner implementation</span></div><div class="metric"><b>Real time</b><span>answers to new data questions, instead of 4–8 weeks per new visualization</span></div></div>
-        </a>
-        <a class="card reveal" href="/work#patient-matching" data-ask="AI patient matching" data-kind="Case study">
-          <span class="go">↗</span>
+          <h3>Plain English questions over EMR data, answered in real time</h3>
+          <p>An analytics platform that combines large and small language models with agents, so internal teams and life science partners can ask plain English questions of EMR data and get trustworthy answers in real time, instead of waiting 4 to 8 weeks for each new visualization. I set the strategy and roadmap and led delivery across engineering, data, security and clinical teams, with governance built in from the start.</p>
+          <div class="tags"><span class="tag accent">EMR data</span><span class="tag">LLM agents</span><span class="tag">Real time analytics</span><span class="tag">Data governance</span></div>
+          <div class="btn-row" style="margin-top:22px"><a class="btn" href="/work#ai-analytics">Case study</a></div>
+        </div>
+        <div class="art art-dark">
+          <dl class="callouts">
+            <div><dt>8 wk to 1 wk</dt><dd>life science partner implementation</dd></div>
+            <div><dt>Real time</dt><dd>answers to new data questions, instead of 4 to 8 weeks per visualization</dd></div>
+            <div><dt>Self service</dt><dd>adoption grew as customers asked their own questions</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card feature feature-enterprise reveal" data-key="vynca" data-ask="AI patient matching" data-kind="Case study">
+        <div class="body">
           <div class="meta">Vynca · AI · Interoperability</div>
           <h3>Patient identity resolution across state registries</h3>
-          <p>Supervised ML, probabilistic matching and NLP to match patient records across fragmented health systems and state registries, which made advance care planning documents reliably findable.</p>
-          <div class="metric-row"><div class="metric"><b>95%+</b><span>match accuracy</span></div></div>
-        </a>
+          <p>Supervised machine learning, probabilistic matching and NLP that match patient records across fragmented health systems and state registries, even with aliases, typos and missing fields, so advance care planning documents are reliably found for the right patient.</p>
+          <div class="tags"><span class="tag accent">State registries</span><span class="tag">Machine learning</span><span class="tag">NLP</span><span class="tag">Identity resolution</span></div>
+          <div class="btn-row" style="margin-top:22px"><a class="btn" href="/work#patient-matching">Case study</a></div>
+        </div>
+        <div class="art art-dark">
+          <dl class="callouts">
+            <div><dt>95%+</dt><dd>patient match accuracy</dd></div>
+            <div><dt>$30K+</dt><dd>average cost of unwanted care per encounter when a directive is missed</dd></div>
+            <div><dt>$33M+</dt><dd>Vynca revenue while I was Head of Product</dd></div>
+          </dl>
+        </div>
+      </article>
       </div>
       <p style="margin-top:28px"><a class="btn ghost" href="/work">All case studies →</a></p>
     </div>
@@ -250,14 +263,14 @@
         <p>Health systems, payers, life sciences, diagnostics, associations and startups. Twice Head of Product on an executive leadership team.</p>
       </div>
       <nav class="career reveal" aria-label="Career timeline">
-        <a href="/resume#nahq" class="current"><span class="yr">2026–</span><b>NAHQ</b><span>VP Product &amp; Portfolio Ops</span></a>
-        <a href="/resume#lucem"><span class="yr">2024–26</span><b>Lucem Health</b><span>Director of Product</span></a>
-        <a href="/resume#invitae"><span class="yr">2023–24</span><b>Invitae</b><span>Director of Product</span></a>
-        <a href="/resume#vynca"><span class="yr">2018–23</span><b>Vynca</b><span>Head of Product · ELT</span></a>
-        <a href="/resume#aha"><span class="yr">2015–18</span><b>American Hospital Assoc.</b><span>Head of Product &amp; Data · ELT</span></a>
-        <a href="/resume#aetna"><span class="yr">2012–15</span><b>Aetna</b><span>Director of Product</span></a>
-        <a href="/resume#accretive"><span class="yr">2011–12</span><b>Accretive Health</b><span>Manager, Technology &amp; Product</span></a>
-        <a href="/resume#allscripts"><span class="yr">2006–11</span><b>Allscripts (ECIN)</b><span>Solutions Management</span></a>
+        <a href="/resume#nahq" class="current"><span class="yr">Since 2026</span><b>NAHQ</b><span>VP Product &amp; Portfolio Ops</span></a>
+        <a href="/resume#lucem"><span class="yr">2024 to 2026</span><b>Lucem Health</b><span>Director of Product</span></a>
+        <a href="/resume#invitae"><span class="yr">2023 to 2024</span><b>Invitae</b><span>Director of Product</span></a>
+        <a href="/resume#vynca"><span class="yr">2018 to 2023</span><b>Vynca</b><span>Head of Product · ELT</span></a>
+        <a href="/resume#aha"><span class="yr">2015 to 2018</span><b>American Hospital Assoc.</b><span>Head of Product &amp; Data · ELT</span></a>
+        <a href="/resume#aetna"><span class="yr">2012 to 2015</span><b>Aetna</b><span>Director of Product</span></a>
+        <a href="/resume#accretive"><span class="yr">2011 to 2012</span><b>Accretive Health</b><span>Manager, Technology &amp; Product</span></a>
+        <a href="/resume#allscripts"><span class="yr">2006 to 2011</span><b>Allscripts (ECIN)</b><span>Solutions Management</span></a>
       </nav>
     </div>
   </section>
@@ -269,11 +282,11 @@
         <div class="eyebrow">How I work</div>
         <h2>Four habits behind the results</h2>
       </div>
-      <div class="grid two principles" data-ask="How Robert works" data-kind="Home">
-        <div class="card reveal"><h3>Discovery before build</h3><p>Validate the problem with real users and real market data before committing a team to it. Product strategy is only as good as the evidence underneath it.</p></div>
-        <div class="card reveal"><h3>AI where it moves a metric</h3><p>I've shipped AI and ML in healthcare for over a decade: patient matching, risk prediction, payer-aware ordering, LLM-written appeals. Each one was tied to accuracy, revenue or hours saved.</p></div>
-        <div class="card reveal"><h3>Compliance is part of the product</h3><p>HIPAA, SOC 2, HITRUST and ISO are designed in from day one, which lets health systems and payers say yes faster.</p></div>
-        <div class="card reveal"><h3>Lean, then scale</h3><p>Ship a working product, learn from it, then invest. A self-service platform cut implementation time by about two months, and offshore transitions cut development cost by 60%.</p></div>
+      <div class="grid two principles persona-area" data-persona-area data-ask="How Robert works" data-kind="Home">
+        <div class="card reveal" data-key="discovery"><span class="pick-badge" hidden>Most relevant to you</span><h3>Discovery before build</h3><p>Validate the problem with real users and real market data before committing a team to it. Product strategy is only as good as the evidence underneath it.</p></div>
+        <div class="card reveal" data-key="ai"><span class="pick-badge" hidden>Most relevant to you</span><h3>AI where it moves a metric</h3><p>I've shipped AI and ML in healthcare for over a decade: patient matching, risk prediction, payer aware ordering, LLM written appeals. Each one was tied to accuracy, revenue or hours saved.</p></div>
+        <div class="card reveal" data-key="compliance"><span class="pick-badge" hidden>Most relevant to you</span><h3>Compliance is part of the product</h3><p>HIPAA, SOC 2, HITRUST and ISO are designed in from day one, which lets health systems and payers say yes faster.</p></div>
+        <div class="card reveal" data-key="lean"><span class="pick-badge" hidden>Most relevant to you</span><h3>Lean, then scale</h3><p>Ship a working product, learn from it, then invest. A self service platform cut implementation time by about two months, and offshore transitions cut development cost by 60%.</p></div>
       </div>
     </div>
   </section>
@@ -291,7 +304,7 @@
           <input type="search" placeholder="e.g. Has he integrated with Epic?" aria-label="Ask a question about Robert's experience">
           <button class="btn" type="submit">Ask</button>
         </form>
-        <div class="ask-suggest">
+        <div class="ask-suggest persona-area" data-persona-area data-ask-chips>
           <button type="button">Has he led AI products in healthcare?</button>
           <button type="button">What revenue impact has he driven?</button>
           <button type="button">Experience with Epic, FHIR and HL7?</button>
@@ -309,12 +322,12 @@
     <div class="wrap">
       <div class="eyebrow">Contact</div>
       <h2 style="margin-top:14px">Building something new? <em>Let's talk.</em></h2>
-      <div class="btn-row">
+      <div class="btn-row contact-row">
         <a class="btn" href="/contact?reason=hiring">Send a message</a>
         <a class="btn ghost" href="#" data-action="copy-email">Copy email</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/robertmerrell/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn ghost" href="/assets/Robert-Merrell-Resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-        <a class="btn ghost" href="/one-pager">One-pager</a>
+        <a class="btn ghost" href="/one-pager">One pager</a>
       </div>
     </div>
   </section>
@@ -324,7 +337,6 @@
   <div class="wrap">
     <span>© <span id="year">2026</span> Robert Merrell · Chicago, IL</span>
     <nav aria-label="Footer">
-      <a href="https://www.linkedin.com/in/robertmerrell/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7391081463410196482" target="_blank" rel="noopener">Product+ newsletter</a>
       <a href="https://www.productadvisory.co/" target="_blank" rel="noopener">Product Advisory</a>
       <a href="https://github.com/merrellr" target="_blank" rel="noopener">GitHub</a>

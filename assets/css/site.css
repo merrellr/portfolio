@@ -755,21 +755,45 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 :root[data-motion="reduced"] { scroll-behavior: auto; }
 
 /* ---------- "Who's visiting?" on Home ---------- */
-.lens { margin-top: 26px; max-width: 760px; }
-.lens-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9375rem; color: var(--muted); }
-.lens-pick span { margin-right: 4px; }
-.lens-card { display: none; }
-:root[data-lens] .lens-pick { display: none; }
-:root[data-lens="recruiter"] [data-lens-card="recruiter"],
-:root[data-lens="hiring"] [data-lens-card="hiring"],
-:root[data-lens="product"] [data-lens-card="product"] { display: block; animation: rise .4s ease; }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-.lens-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.lens-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
-.lens-change { border: 0; background: none; color: var(--muted); font: 500 .8125rem var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
-.lens-change:hover { color: var(--accent); }
-.lens-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
-.lens-card ul { color: var(--ink-2); font-size: 1rem; margin-bottom: 18px; }
+/* ---------- persona: who the home page is tailored for ----------
+   index.html holds one version of each changing block per persona, marked data-for. prefs.js sets
+   data-lens on <html> before the page paints, so only the matching version ever shows. */
+:root:not([data-lens]) [data-for]:not([data-for="default"]),
+:root[data-lens="search"] [data-for]:not([data-for="search"]),
+:root[data-lens="founders"] [data-for]:not([data-for="founders"]) { display: none !important; }
+
+.persona { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.persona-label { font: 500 .875rem var(--sans); color: var(--muted); }
+.persona-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.persona .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+.persona-reset { font-size: .8125rem; opacity: .85; }
+:root:not([data-lens]) .persona-reset, :root:not([data-lens]) .persona-share { display: none; }
+.persona-share { font-size: .8125rem; color: var(--muted); border: 0; background: none; padding: 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.persona-area.persona-in { animation: personaIn .2s ease; }
+@keyframes personaIn { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .persona-area.persona-in { animation: none; } }
+:root[data-motion="reduced"] .persona-area.persona-in { animation: none; }
+
+/* Selected work: one list the persona can reorder */
+.feature-list { display: grid; gap: 20px; }
+/* The enterprise case studies get the same weight as the products I built: a dark panel of results */
+.feature .art.art-dark { background: #15181d; border-left-color: #15181d; color: #f3f1ec; place-items: stretch; padding: clamp(24px, 4vw, 40px); }
+.callouts { margin: 0; display: grid; gap: 18px; align-content: center; height: 100%; }
+.callouts div { padding: 14px 0 14px 18px; border-left: 3px solid color-mix(in srgb, var(--accent) 70%, #fff); }
+.callouts dt { font: 500 clamp(1.75rem, 3vw, 2.375rem)/1 var(--serif); letter-spacing: -.02em; color: #fff; }
+.callouts dd { margin: 8px 0 0; font-size: .9375rem; line-height: 1.45; color: #c9cdd4; }
+:root[data-style="lab"] .callouts dt { font-family: var(--mono); letter-spacing: -.04em; }
+
+/* How I work: the two habits that matter most to this visitor */
+.principles .card.is-pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.pick-badge { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; font: 600 .75rem var(--sans); background: var(--accent-soft); color: var(--accent); }
+
+/* Contact: on phones, Send a message spans the row and the other four sit two by two */
+@media (max-width: 640px) {
+  .contact-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-row .btn { justify-content: center; text-align: center; }
+  .contact-row .btn:first-child { grid-column: 1 / -1; }
+}
 
 /* ---------- Make it yours ---------- */
 .prefs { display: grid; gap: 0; }

@@ -96,6 +96,7 @@
         if (a === "theme") toggleTheme();
         if (a === "palette") openPalette();
         if (a === "copy-email") { e.preventDefault(); copyEmail(); }
+        if (a === "copy-persona") { e.preventDefault(); copyPersonaLink(); }
         if (a === "ask") { e.preventDefault(); goAsk(""); }
       });
     });
@@ -639,10 +640,103 @@
     });
   }
 
+  /* ---------- who the home page is tailored for ----------
+     The persona is the "lens" preference: "" (default), "search" (executive search and
+     recruiters) or "founders" (founders and CEOs). It is saved in this browser, and a link
+     with ?persona=search or ?persona=founders opens the page that way (prefs.js).
+     Text that changes (the hero, its buttons and the numbers) is written into index.html as
+     one version per persona, marked data-for="default|search|founders", so the right one
+     shows before the page paints. Everything else lives here. */
+  var PERSONA_CONFIG = {
+    "": {
+      name: "the default view",
+      order: ["assessment", "datum", "lucem", "vynca"],
+      habits: [],
+      chips: null   // the questions written in index.html
+    },
+    search: {
+      name: "executive search and recruiters",
+      order: ["vynca", "lucem", "assessment", "datum"],
+      habits: ["compliance", "discovery"],
+      chips: [
+        "Has he built a product team from scratch?",
+        "What revenue and P&L impact has he driven?",
+        "Tell me about his Executive Leadership Team experience.",
+        "Experience with Epic, FHIR, HL7 and payer workflows?",
+        "How does he handle HIPAA, SOC 2 and HITRUST compliance?"
+      ]
+    },
+    founders: {
+      name: "founders and CEOs",
+      order: ["assessment", "datum", "lucem", "vynca"],
+      habits: ["ai", "lean"],
+      chips: [
+        "How fast can he take an AI product from zero to launch?",
+        "How did he cut partner implementation from 8 weeks to 1?",
+        "Tell me about the AI products he built himself.",
+        "How does he turn messy healthcare data into revenue?",
+        "How does he structure advisory or fractional engagements?"
+      ]
+    }
+  };
+  var defaultChips = null;
+
+  function currentPersona() {
+    var p = window.SitePrefs ? window.SitePrefs.current().lens : "";
+    return PERSONA_CONFIG[p] ? p : "";
+  }
+
+  function applyPersona(animate) {
+    var key = currentPersona(), cfg = PERSONA_CONFIG[key];
+    $$("button[data-lens]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lens") === key && key ? "true" : "false");
+    });
+    // Selected work: move the cards into this persona's order (the DOM order, so keyboard order matches).
+    var list = $("[data-feature-list]");
+    if (list) cfg.order.forEach(function (k) { var c = $('[data-key="' + k + '"]', list); if (c) list.appendChild(c); });
+    // How I work: badge the two habits that matter most to this visitor.
+    $$(".principles [data-key]").forEach(function (c) {
+      var on = cfg.habits.indexOf(c.getAttribute("data-key")) > -1;
+      c.classList.toggle("is-pick", on);
+      var badge = $(".pick-badge", c);
+      if (badge) badge.hidden = !on;
+    });
+    // Ask: suggested questions for this visitor.
+    var chips = $$("[data-ask-chips] button");
+    if (chips.length) {
+      if (!defaultChips) defaultChips = chips.map(function (b) { return b.textContent; });
+      var texts = cfg.chips || defaultChips;
+      chips.forEach(function (b, i) { b.textContent = texts[i] || defaultChips[i]; });
+    }
+    if (animate) {
+      $$("[data-persona-area]").forEach(function (el) {
+        el.classList.toggle("persona-in", false);
+        void el.offsetWidth;   // restart the animation
+        el.classList.toggle("persona-in", true);
+      });
+    }
+  }
+
+  function copyPersonaLink() {
+    var key = currentPersona();
+    var u = new URL("/", location.href);
+    if (key) u.searchParams.set("persona", key);
+    copyText(u.toString(), "Link copied. It opens this page tailored for " + PERSONA_CONFIG[key].name);
+    track("persona_link_copy", { persona: key || "default" });
+  }
+
   function initLens() {
     $$("button[data-lens]").forEach(function (b) {
-      b.addEventListener("click", function () { setPref("lens", b.getAttribute("data-lens")); });
+      b.addEventListener("click", function () {
+        setPref("lens", b.getAttribute("data-lens"));
+        applyPersona(true);
+      });
     });
+    if (!$("[data-persona-area]")) return;
+    applyPersona(false);
+    // Visits that arrive on a tailored link (?persona=...) are counted, so outreach links can be compared.
+    var sh = window.SitePrefs && window.SitePrefs.shared();
+    if (sh && sh.prefs && sh.prefs.lens) track("persona_link_open", { persona: sh.prefs.lens });
   }
 
   function initContact() {
@@ -786,11 +880,11 @@
   }
 
   var STYLE_NAMES = { editorial: "Editorial", boardroom: "Boardroom", lab: "Lab" };
-  var LENS_NAMES = { recruiter: "recruiter view", hiring: "hiring manager view", product: "product manager view" };
+  var LENS_NAMES = { search: "executive search view", founders: "founders and CEOs view" };
   function initSharedBar() {
     var sp = window.SitePrefs, s = sp && sp.shared();
     if (!s) return;
-    // A link that only sets the lens (e.g. ?lens=recruiter sent to a recruiter) needs no bar.
+    // A link that only sets the persona (e.g. ?persona=search sent to a recruiter) needs no bar.
     var looks = Object.keys(s.prefs).filter(function (k) { return k !== "lens"; });
     if (!looks.length && !s.mode) return;
     var p = sp.current(), bits = [];
