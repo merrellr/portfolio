@@ -1094,11 +1094,75 @@
     });
     starts.forEach(function (st) {
       st.addEventListener("click", function (e) {
-        var g = $(st.getAttribute("data-shots")), first = g && $(".shot", g);
+        var g = $(st.getAttribute("data-shots")), all = g ? $$(".shot", g) : [], first = all[Number(st.getAttribute("data-at")) || 0] || all[0];
         if (!first || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         open(first, st);
       });
+    });
+  }
+
+  /* ---------- click-through on a page ----------
+     A picture with data-carousel and data-shots="#group" steps through that group's screenshots in place:
+     the arrows on the picture, the dots under it, the arrow keys while it has focus, or a swipe on a phone.
+     Clicking the picture itself still opens the large viewer, at the screenshot showing. */
+  function initCarousels() {
+    $$("[data-carousel][data-shots]").forEach(function (st) {
+      var g = $(st.getAttribute("data-shots")), list = g ? $$(".shot", g) : [], pic = $("img", st);
+      if (list.length < 2 || !pic) return;
+      var at = 0, sx = null, name = st.getAttribute("data-carousel") || "screenshot";
+      var wrap = document.createElement("div");
+      wrap.className = "carousel";
+      st.parentNode.insertBefore(wrap, st);
+      wrap.appendChild(st);
+      var prev = document.createElement("button"), next = document.createElement("button");
+      prev.type = next.type = "button";
+      prev.className = "carousel-nav carousel-prev"; next.className = "carousel-nav carousel-next";
+      prev.setAttribute("aria-label", "Previous " + name + " screenshot"); next.setAttribute("aria-label", "Next " + name + " screenshot");
+      prev.innerHTML = "&#8249;"; next.innerHTML = "&#8250;";
+      wrap.appendChild(prev); wrap.appendChild(next);
+      var foot = document.createElement("div");
+      foot.className = "carousel-foot";
+      foot.innerHTML = '<p class="carousel-cap" aria-live="polite"></p><div class="carousel-dots" role="group" aria-label="Choose a screenshot"></div>';
+      wrap.parentNode.insertBefore(foot, wrap.nextSibling);
+      var cap = $(".carousel-cap", foot), dots = $(".carousel-dots", foot);
+      list.forEach(function (a, i) {
+        var d = document.createElement("button");
+        d.type = "button"; d.className = "carousel-dot";
+        d.setAttribute("aria-label", "Screenshot " + (i + 1) + " of " + list.length);
+        d.addEventListener("click", function () { show(i); });
+        dots.appendChild(d);
+      });
+      var tag = $(".feature-shot-tag", st);
+      if (tag) tag.textContent = "Enlarge";
+      function text(a) { return (($("img", a) || {}).alt || "").replace(/^Screenshot of\s+[^.]+\.\s*/i, ""); }
+      function show(i) {
+        at = (i + list.length) % list.length;
+        var a = list[at], im = $("img", a);
+        pic.src = a.getAttribute("href");
+        pic.alt = im ? im.alt : "";
+        st.setAttribute("href", a.getAttribute("href"));
+        st.setAttribute("data-at", String(at));
+        st.setAttribute("aria-label", "Enlarge screenshot " + (at + 1) + " of " + list.length);
+        cap.textContent = (at + 1) + " of " + list.length + ": " + text(a);
+        $$(".carousel-dot", dots).forEach(function (d, k) { d.setAttribute("aria-current", k === at ? "true" : "false"); });
+        var n = list[(at + 1) % list.length];   // load the next one so the click is instant
+        if (n) (new Image()).src = n.getAttribute("href");
+      }
+      function step(d) { show(at + d); track("screenshot_step", { case_id: g.getAttribute("data-case") || "" }); }
+      prev.addEventListener("click", function () { step(-1); });
+      next.addEventListener("click", function () { step(1); });
+      wrap.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      });
+      st.addEventListener("touchstart", function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      st.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 40) { e.preventDefault(); step(dx < 0 ? 1 : -1); }
+      });
+      show(0);
     });
   }
 
@@ -1116,6 +1180,7 @@
     initFinder();
     initConsent();
     initShots();
+    initCarousels();
     $$("details.case").forEach(function (d) {
       d.addEventListener("toggle", function () { if (d.open) track("case_study_open", { case_id: d.id }); });
     });
