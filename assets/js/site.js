@@ -650,13 +650,13 @@
   var PERSONA_CONFIG = {
     "": {
       name: "the default view",
-      order: ["assessment", "datum", "lucem", "vynca"],
+      order: ["assessment", "datum", "guided-lms", "lucem", "vynca"],
       habits: [],
       chips: null   // the questions written in index.html
     },
     search: {
       name: "executive search and recruiters",
-      order: ["vynca", "lucem", "assessment", "datum"],
+      order: ["vynca", "lucem", "guided-lms", "assessment", "datum"],
       habits: ["compliance", "discovery"],
       chips: [
         "Has he built a product team from scratch?",
@@ -668,7 +668,7 @@
     },
     founders: {
       name: "founders and CEOs",
-      order: ["assessment", "datum", "lucem", "vynca"],
+      order: ["guided-lms", "assessment", "datum", "lucem", "vynca"],
       habits: ["ai", "lean"],
       chips: [
         "How fast can he take an AI product from zero to launch?",
