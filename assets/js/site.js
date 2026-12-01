@@ -385,7 +385,7 @@
           if (ASK_ENDPOINT) fetch(ASK_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "unanswered", q: q }) }).catch(function () {});
           return;
         }
-        if (ASK_ENDPOINT) html += '<div class="ask-answer" aria-busy="true"><span class="ask-ai">AI answer</span><p class="ask-thinking">Reading the sections below…</p></div>';
+        if (ASK_ENDPOINT) html += '<div class="ask-answer" aria-busy="true"><span class="ask-ai">Compass</span><p class="ask-thinking">Reading the sections below…</p></div>';
         html += '<div class="ask-src-label">' + (ASK_ENDPOINT ? "Sources" : "Most relevant sections") + "</div>";
         html += r.results.map(function (d, i) {
           return '<a class="ask-hit" href="' + clean(d.url) + '"><small>' + (ASK_ENDPOINT ? "[" + (i + 1) + "] " : "") + esc(d.kind) + '</small><b>' + esc(d.title) + '</b><p>' + snippet(d.text, r.terms) + '</p></a>';
