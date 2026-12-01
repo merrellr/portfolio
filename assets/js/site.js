@@ -356,10 +356,19 @@
   }
 
   function initAsk() {
+    if (ASK_ENDPOINT) $$("[data-ai-text]").forEach(function (el) { el.textContent = el.getAttribute("data-ai-text"); });
     var box = $("#ask");
     if (!box) return;
+    bindAsk(box);
+    var q = new URLSearchParams(location.search).get("ask");
+    if (q) {
+      box._run(q);
+      setTimeout(function () { $("#ask-section").scrollIntoView({ block: "start" }); }, 50);
+    }
+  }
+  /* One Ask box (its form, answers and suggested questions): the one on Home, and Compass in the corner of every page. */
+  function bindAsk(box) {
     var form = $(".ask-form", box), input = $("input", form), out = $(".ask-out", box);
-    if (ASK_ENDPOINT) $$("[data-ai-text]").forEach(function (el) { el.textContent = el.getAttribute("data-ai-text"); });
     var seq = 0;
     function run(q) {
       q = q.trim();
@@ -402,7 +411,7 @@
         box2.removeAttribute("aria-busy");
         track("ask_answer", { outcome: data && data.ok ? "answered" : (data && data.error) || "error" });
         if (data && data.ok && data.answer) {
-          box2.innerHTML = '<span class="ask-ai">AI answer</span>' + renderAnswer(data.answer, results) +
+          box2.innerHTML = '<span class="ask-ai">Compass</span>' + renderAnswer(data.answer, results) +
             '<p class="ask-fine">Written by AI from the sections below. Check the linked sources for the detail.</p>' +
             '<button type="button" class="ask-share">Copy a link to this question</button>';
           $(".ask-share", box2).addEventListener("click", function () {
@@ -423,12 +432,50 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); run(input.value); });
     $$(".ask-suggest button", box).forEach(function (b) { b.addEventListener("click", function () { run(b.textContent); }); });
     input.addEventListener("focus", function () { buildIndex(); }, { once: true });
-    var q = new URLSearchParams(location.search).get("ask");
-    if (q) {
-      run(q);
-      setTimeout(function () { $("#ask-section").scrollIntoView({ block: "start" }); }, 50);
-    }
     box._run = run;
+  }
+
+  /* ---------- Compass in the corner ----------
+     A button bottom right on every page opens a small panel with the same Ask as Home: questions about Robert's
+     experience, answered from this site's case studies and roles, with links to the sections used. Esc or the ×
+     closes it and focus goes back to the button. Not on the printable pages (card, one-pager). */
+  var CMARK = '<svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.7 13.2 10.8 20.3 12 13.2 13.2 12 20.3 10.8 13.2 3.7 12 10.8 10.8Z" fill="currentColor" stroke="none"/><path d="M18.15 5.85 12 12 13.94 13.94Z" fill="#2563EB" stroke="none"/><path d="M18.15 5.85 12 12 10.06 10.06Z" fill="#5B9BFF" stroke="none"/><path d="M5.85 18.15 12 12 13.94 13.94Z" fill="#64748B" stroke="none"/><path d="M5.85 18.15 12 12 10.06 10.06Z" fill="#94A3B8" stroke="none"/><circle cx="12" cy="12" r="1.05" fill="#0F172A" stroke="none"/></svg>';
+  var cw = null;
+  function initCompassCorner() {
+    if (/(^|\/)(card|one-pager)(\.html)?$/.test(location.pathname)) return;
+    var fab = document.createElement("button");
+    fab.type = "button"; fab.className = "cw-fab"; fab.id = "cwFab";
+    fab.setAttribute("aria-label", "Ask Compass about Robert's experience"); fab.setAttribute("data-tip", "Ask Compass");
+    fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "cwPanel");
+    fab.innerHTML = CMARK;
+    var chips = ["Has he led AI products in healthcare?", "What revenue impact has he driven?", "Has he built a product team from scratch?"];
+    var panel = document.createElement("div");
+    panel.className = "cw-panel"; panel.id = "cwPanel"; panel.hidden = true;
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Compass");
+    panel.innerHTML = '<div class="cw-head"><span class="cw-title">' + CMARK + '<b>Compass</b></span><button type="button" class="cw-x" aria-label="Close Compass">&times;</button></div>' +
+      '<p class="cw-intro">Ask about Robert\'s experience. Compass answers from the case studies and roles on this site, with links to the sections it used.</p>' +
+      '<div class="ask-box cw-ask"><form class="ask-form" role="search"><input type="search" placeholder="e.g. Has he integrated with Epic?" aria-label="Ask a question about Robert\'s experience"><button class="btn" type="submit">Ask</button></form>' +
+      '<div class="ask-suggest">' + chips.map(function (c) { return '<button type="button">' + c + "</button>"; }).join("") + "</div>" +
+      '<div class="ask-out" aria-live="polite"></div></div>';
+    document.body.appendChild(panel);
+    document.body.appendChild(fab);
+    var box = $(".cw-ask", panel);
+    bindAsk(box);
+    function show(on, q) {
+      panel.hidden = !on;
+      fab.setAttribute("aria-expanded", on ? "true" : "false");
+      document.documentElement.classList.toggle("cw-open", on);
+      if (on) {
+        buildIndex();
+        if (q) box._run(q);
+        setTimeout(function () { $("input", box).focus(); }, 30);
+        track("compass_corner_open");
+      } else fab.focus();
+    }
+    fab.addEventListener("click", function () { show(panel.hidden); });
+    $(".cw-x", panel).addEventListener("click", function () { show(false); });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); show(false); } });
+    cw = { open: function (q) { show(true, q); } };
   }
   function askLink(q) {
     var u = new URL("./", location.href);
@@ -466,6 +513,8 @@
       var input = $("input", box);
       setTimeout(function () { input.focus(); }, 300);
       if (q && box._run) box._run(q);
+    } else if (cw) {
+      cw.open(q);
     } else {
       location.href = "/?ask=" + encodeURIComponent(q || "") + "#ask";
     }
@@ -1173,6 +1222,7 @@
     openHash();
     initReveal();
     initAsk();
+    initCompassCorner();
     initPrefs();
     initLens();
     initContact();
