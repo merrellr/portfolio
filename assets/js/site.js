@@ -1062,24 +1062,27 @@
   }
 
   /* ---------- screenshot viewer ----------
-     Click a case study's screenshot to see it large, then step through the rest of that case's screenshots:
+     Click a case study's screenshot to see it large, then step through all of that case's screenshots (every row):
      Previous / Next, the arrow keys, or a swipe on a phone. Esc, the × or a click outside closes it, and focus goes
-     back to the screenshot. Ctrl/⌘-click (or middle-click) still opens the image in a new tab. */
+     back to the screenshot. Ctrl/⌘-click (or middle-click) still opens the image in a new tab.
+     A collapsed case study's picture (or, on a phone, its "screenshots" button) opens the same viewer without
+     expanding the case, and "Read the case study" closes the viewer and opens it. */
   function initShots() {
     var shots = $$(".shot-grid .shot"), starts = $$("[data-shots]");   // data-shots="#group": a picture that opens a group
     if (!shots.length && !starts.length) return;
-    var box, img, cap, count, prev, next, list = [], at = 0, opener = null, sx = null;
+    var box, img, cap, grp, count, prev, next, read, list = [], at = 0, opener = null, sx = null, inCase = null, rows = 1;
     function build() {
       box = document.createElement("div");
       box.className = "lb";
       box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Screenshots");
-      box.innerHTML = '<div class="lb-top"><span class="lb-count" aria-live="polite"></span><button type="button" class="lb-x" aria-label="Close">&times;</button></div>' +
+      box.innerHTML = '<div class="lb-top"><div class="lb-meta"><span class="lb-count" aria-live="polite"></span><button type="button" class="lb-read" hidden>Read the case study</button></div><button type="button" class="lb-x" aria-label="Close">&times;</button></div>' +
         '<div class="lb-stage"><button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">&#8249;</button>' +
-        '<figure class="lb-fig"><img alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+        '<figure class="lb-fig"><img alt=""><figcaption class="lb-cap-wrap"><span class="lb-grp" hidden></span><span class="lb-cap"></span></figcaption></figure>' +
         '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot">&#8250;</button></div>';
       document.body.appendChild(box);
-      img = $("img", box); cap = $(".lb-cap", box); count = $(".lb-count", box);
-      prev = $(".lb-prev", box); next = $(".lb-next", box);
+      img = $("img", box); cap = $(".lb-cap", box); grp = $(".lb-grp", box); count = $(".lb-count", box);
+      prev = $(".lb-prev", box); next = $(".lb-next", box); read = $(".lb-read", box);
+      read.addEventListener("click", readCase);
       prev.addEventListener("click", function () { go(at - 1); });
       next.addEventListener("click", function () { go(at + 1); });
       $(".lb-x", box).addEventListener("click", close);
@@ -1109,9 +1112,19 @@
       if (!list.length) return;
       at = (i + list.length) % list.length;
       var a = list[at];
-      img.src = a.getAttribute("href");
+      // fade the old picture while the next one loads, so the caption never sits under the wrong image
+      var want = a.getAttribute("href");
+      if (img.getAttribute("src") !== want) {
+        img.classList.add("lb-loading");
+        img.onload = img.onerror = function () { if (img.getAttribute("src") === want) img.classList.remove("lb-loading"); };
+        img.src = want;
+      }
       img.alt = ($("img", a) || {}).alt || "";
       cap.textContent = label(a);
+      // a case with more than one row of screenshots: say which row this one is from
+      var g = a.closest(".shot-grid"), h = g && g.previousElementSibling;
+      grp.textContent = rows > 1 && h && h.tagName === "H4" ? h.textContent : "";
+      grp.hidden = !grp.textContent;
       count.textContent = list.length > 1 ? (at + 1) + " of " + list.length : "";
       prev.hidden = next.hidden = list.length < 2;
       // load the neighbours so the next click is instant
@@ -1120,7 +1133,12 @@
     function open(a, from) {
       if (!box) build();
       opener = from || a;
-      list = $$(".shot", a.closest(".shot-grid"));
+      // every screenshot in the case study, in page order (on the home page, the picture's own group)
+      var scope = a.closest(".case-body") || a.closest(".shot-grid");
+      list = $$(".shot", scope);
+      rows = $$(".shot-grid", scope).length || 1;
+      inCase = a.closest("details.case");
+      read.hidden = !inCase || inCase.open;
       box.classList.add("open");
       document.documentElement.classList.add("lb-on");
       go(list.indexOf(a));
@@ -1134,12 +1152,49 @@
       img.removeAttribute("src");
       if (opener) opener.focus();
     }
+    function readCase() {
+      var c = inCase;
+      close();
+      if (!c) return;
+      c.open = true;
+      c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      var s = $("summary", c); if (s) s.focus({ preventScroll: true });
+      track("screenshot_read_case", { case_id: c.id || "" });
+    }
     shots.forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // a new tab, as before
         e.preventDefault();
         open(a);
       });
+    });
+    // a collapsed case study: its picture (and, on a phone, a "screenshots" button) opens the viewer in place
+    $$("details.case").forEach(function (c) {
+      var th = $("summary .case-thumb", c), all = $$(".case-body .shot", c);
+      if (!th || !all.length) return;
+      var src = th.getAttribute("src"), first = all.filter(function (a) { return a.getAttribute("href") === src; })[0] || all[0];
+      var title = (($("h3", c) || {}).textContent || "this case study").trim();
+      var n = all.length + " screenshots";
+      var show = function (e, from) { e.preventDefault(); e.stopPropagation(); open(first, from); };
+      var w = document.createElement("span");
+      w.className = "case-thumb-btn"; w.tabIndex = 0;
+      w.setAttribute("role", "button"); w.setAttribute("aria-label", "See " + n + " from " + title);
+      th.parentNode.insertBefore(w, th); w.appendChild(th);
+      var badge = document.createElement("span");
+      badge.className = "case-thumb-badge"; badge.setAttribute("aria-hidden", "true");
+      badge.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M5 11l2.5-3 2 2 1.5-1.5L13 11"/></svg>' + n;
+      w.appendChild(badge);
+      w.addEventListener("click", function (e) { show(e, w); });
+      w.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") show(e, w); });
+      var tags = $("summary .tags", c);
+      if (tags) {
+        var chip = document.createElement("button");
+        chip.type = "button"; chip.className = "tag shots-chip";
+        chip.setAttribute("aria-label", "See " + n + " from " + title);
+        chip.innerHTML = badge.innerHTML;
+        chip.addEventListener("click", function (e) { show(e, chip); });
+        tags.appendChild(chip);
+      }
     });
     starts.forEach(function (st) {
       st.addEventListener("click", function (e) {
