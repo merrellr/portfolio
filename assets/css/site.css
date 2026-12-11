@@ -216,6 +216,10 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 }
 .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
 .card p { color: var(--ink-2); font-size: 1rem; }
+.edu-logo { text-decoration: none; display: flex; align-items: center; height: 72px; padding: 10px 14px; margin-bottom: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; transition: border-color .2s; }
+.edu-logo:hover, .edu-logo:focus-visible { border-color: var(--accent); }
+.edu-logo img { max-height: 53px; width: auto; max-width: 100%; }
+.edu-word { font: 600 1.125rem/1.1 var(--sans); color: #16181d; }
 .card .meta { font: 500 0.75rem/1.4 var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px; }
 a.card { text-decoration: none; display: block; transition: transform .2s, border-color .2s; }
 a.card:hover { transform: translateY(-3px); border-color: var(--accent); color: inherit; }
