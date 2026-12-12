@@ -1272,7 +1272,7 @@
 
   /* ---------- career path (home hero, Work header) ---------- */
   function initCareerPath() {
-    var roots = $$("[data-cpath]");
+    var roots = $$("[data-cpath], [data-ctl]");
     if (!roots.length) return;
     var reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
       document.documentElement.getAttribute("data-motion") === "reduced";
@@ -1282,7 +1282,7 @@
       $$('li[data-stop="' + id + '"]', root).forEach(function (li) { li.classList.toggle("is-lit", on); });
       stats(id).forEach(function (s) { s.classList.toggle("is-lit", on); });
     }
-    roots.forEach(function (root) {
+    roots.filter(function (r) { return r.hasAttribute("data-cpath"); }).forEach(function (root) {
       var svg = $(".cp-svg", root), lis = $$("li", root), mini = root.hasAttribute("data-mini"), lastW = 0;
       root.classList.add("is-ready");
       if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
@@ -1321,6 +1321,50 @@
         for (k = 1; k < n; k++) { var a = P[k - 1], b = P[k], h = (b[0] - a[0]) / 2; d += " C" + (a[0] + h).toFixed(1) + " " + a[1].toFixed(1) + "," + (b[0] - h).toFixed(1) + " " + b[1].toFixed(1) + "," + b[0].toFixed(1) + " " + b[1].toFixed(1); }
         svg.innerHTML = '<g class="cp-net">' + net + "</g>" + feeds + '<path class="cp-route" d="' + d + '"/><circle class="cp-traveler" r="5" style="offset-path:path(\'' + d + '\')"/>';
         $$(".cp-feed, .cp-route", svg).forEach(function (p) { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1); });
+      }
+      layout();
+      if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
+      else window.addEventListener("resize", layout);
+    });
+    // Home: career timeline. Wide screens place cards above and below one bar; narrow screens keep the swipeable row.
+    $$("[data-ctl]").forEach(function (root) {
+      var svg = $(".ctl-svg", root), lis = $$("li", root), lastW = 0;
+      lis.forEach(function (li, i) {
+        li.style.setProperty("--i", i);
+        var a = $("a", li), id = li.getAttribute("data-stop");
+        ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, true); }); });
+        ["mouseleave", "blur"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, false); }); });
+      });
+      if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
+      function layout() {
+        var W = root.clientWidth;
+        if (!W || W === lastW) return;
+        lastW = W;
+        var wide = W >= 900;
+        root.classList.toggle("is-wide", wide);
+        if (!wide) { root.style.height = ""; svg.innerHTML = ""; lis.forEach(function (li) { li.style.left = li.style.top = ""; li.classList.remove("up", "down"); }); return; }
+        var n = lis.length, nx = 78, x0 = nx + 26, last = 210, slot = (W - x0 - last) / (n - 1), cw = Math.min(260, slot * 2 - 18);
+        root.style.setProperty("--cw", cw.toFixed(0) + "px");
+        lis.forEach(function (li, i) { li.classList.toggle("up", i % 2 === 0); li.classList.toggle("down", i % 2 === 1); });
+        var up = 0, dn = 0;
+        lis.forEach(function (li, i) { var h = $("a", li).offsetHeight; if (i % 2) dn = Math.max(dn, h); else up = Math.max(up, h); });
+        var H = up + dn + 8, y = up + 4;
+        root.style.height = H + "px";
+        var X = lis.map(function (li, i) { var x = x0 + slot * i; li.style.left = x.toFixed(1) + "px"; li.style.top = y + "px"; return x; });
+        var r = 9, k, net = "";
+        function rnd() { r = r * 16807 % 2147483647; return r / 2147483647; }
+        var pts = []; for (k = 0; k < 11; k++) pts.push([6 + rnd() * (nx - 12), y - 70 + rnd() * 140]);
+        pts.forEach(function (p, i) { var q = pts[(i + 1 + Math.floor(rnd() * 3)) % pts.length]; net += '<line x1="' + p[0].toFixed(0) + '" y1="' + p[1].toFixed(0) + '" x2="' + q[0].toFixed(0) + '" y2="' + q[1].toFixed(0) + '"/>'; });
+        pts.forEach(function (p) { net += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="4"/>'; });
+        var feeds = pts.slice(0, 3).map(function (p) { var mx = (p[0] + X[0]) / 2; return '<path class="cp-feed" d="M' + p[0].toFixed(0) + " " + p[1].toFixed(0) + "C" + mx.toFixed(0) + " " + p[1].toFixed(0) + "," + mx.toFixed(0) + " " + y + "," + X[0].toFixed(0) + " " + y + '"/>'; }).join("");
+        var segs = X.map(function (x, i) {
+          var x2 = i < n - 1 ? X[i + 1] - 2 : Math.min(W - 4, x + 120);
+          var col = i === n - 1 ? "url(#ctl-now)" : getComputedStyle(lis[i]).getPropertyValue("--seg");
+          return '<path class="ctl-seg" d="M' + x.toFixed(1) + " " + y + "H" + x2.toFixed(1) + '" stroke="' + col.trim() + '"/>';
+        }).join("");
+        var line = "M" + X[0].toFixed(1) + " " + y + "H" + X[n - 1].toFixed(1);
+        svg.innerHTML = '<defs><linearGradient id="ctl-now" x1="0" x2="1"><stop offset="0" style="stop-color:var(--warm)"/><stop offset="1" style="stop-color:var(--warm);stop-opacity:0"/></linearGradient></defs>' +
+          '<g class="cp-net">' + net + "</g>" + feeds + '<g class="ctl-bar">' + segs + '</g><circle class="cp-traveler" r="5" style="offset-path:path(\'' + line + '\')"/>';
       }
       layout();
       if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
