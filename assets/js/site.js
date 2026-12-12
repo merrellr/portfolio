@@ -1270,6 +1270,84 @@
     });
   }
 
+  /* ---------- career path (home hero, Work header) ---------- */
+  function initCareerPath() {
+    var roots = $$("[data-cpath]");
+    if (!roots.length) return;
+    var reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      document.documentElement.getAttribute("data-motion") === "reduced";
+    var NS = "http://www.w3.org/2000/svg";
+    function stats(id) { return $$('.stat[data-stop~="' + id + '"]'); }
+    function light(root, id, on) {
+      $$('li[data-stop="' + id + '"]', root).forEach(function (li) { li.classList.toggle("is-lit", on); });
+      stats(id).forEach(function (s) { s.classList.toggle("is-lit", on); });
+    }
+    roots.forEach(function (root) {
+      var svg = $(".cp-svg", root), lis = $$("li", root), mini = root.hasAttribute("data-mini"), lastW = 0;
+      root.classList.add("is-ready");
+      if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
+      lis.forEach(function (li, i) {
+        li.style.setProperty("--i", i);
+        var a = $("a", li), id = li.getAttribute("data-stop");
+        ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, true); }); });
+        ["mouseleave", "blur"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, false); }); });
+      });
+      function layout() {
+        var W = root.clientWidth, H = root.clientHeight;
+        if (!W || W === lastW) return;
+        lastW = W;
+        var narrow = W < 700, n = lis.length, r = 7;
+        function rnd() { r = r * 16807 % 2147483647; return r / 2147483647; }
+        root.classList.toggle("is-narrow", narrow);
+        var nx = W * (narrow ? 0.13 : 0.19), x0 = nx + (narrow ? 24 : 48), x1 = W - (narrow ? 12 : 24);
+        var yLo = narrow ? H * 0.64 : H - (mini ? 22 : 30), yHi = narrow ? H * 0.36 : (mini ? 48 : 62);
+        var narrowSide = ["up", "down", "up", "down", "down", "end"];
+        var P = lis.map(function (li, i) {
+          var t = i / (n - 1), x = x0 + (x1 - x0) * t, y = yLo - (yLo - yHi) * Math.pow(t, 1.15);
+          li.className = (li.classList.contains("now") ? "now " : "") + (li.classList.contains("is-cur") ? "is-cur " : "") +
+            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : "up");
+          li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px";
+          return [x, y];
+        });
+        var pts = [], k, net = "", m = narrow ? 8 : 12, top = mini ? 14 : 20, bot = H - 10;
+        for (k = 0; k < m; k++) pts.push([8 + rnd() * (nx - 14), top + rnd() * (bot - top)]);
+        pts.forEach(function (p, i) { var q = pts[(i + 1 + Math.floor(rnd() * 3)) % m]; net += '<line x1="' + p[0].toFixed(0) + '" y1="' + p[1].toFixed(0) + '" x2="' + q[0].toFixed(0) + '" y2="' + q[1].toFixed(0) + '"/>'; });
+        pts.forEach(function (p) { net += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + (narrow ? 3.5 : 4.5) + '"/>'; });
+        var f = P[0], feeds = pts.slice(0, 3).map(function (p) {
+          var mx = (p[0] + f[0]) / 2;
+          return '<path class="cp-feed" d="M' + p[0].toFixed(0) + " " + p[1].toFixed(0) + "C" + mx.toFixed(0) + " " + p[1].toFixed(0) + "," + mx.toFixed(0) + " " + f[1].toFixed(0) + "," + f[0].toFixed(0) + " " + f[1].toFixed(0) + '"/>';
+        }).join("");
+        var d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1);
+        for (k = 1; k < n; k++) { var a = P[k - 1], b = P[k], h = (b[0] - a[0]) / 2; d += " C" + (a[0] + h).toFixed(1) + " " + a[1].toFixed(1) + "," + (b[0] - h).toFixed(1) + " " + b[1].toFixed(1) + "," + b[0].toFixed(1) + " " + b[1].toFixed(1); }
+        svg.innerHTML = '<g class="cp-net">' + net + "</g>" + feeds + '<path class="cp-route" d="' + d + '"/><circle class="cp-traveler" r="5" style="offset-path:path(\'' + d + '\')"/>';
+        $$(".cp-feed, .cp-route", svg).forEach(function (p) { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1); });
+      }
+      layout();
+      if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
+      else window.addEventListener("resize", layout);
+    });
+    // a stat lights its stops, and the reverse
+    $$(".stat[data-stop]").forEach(function (s) {
+      var ids = s.getAttribute("data-stop").split(" ");
+      s.addEventListener("mouseenter", function () { ids.forEach(function (id) { roots.forEach(function (r) { light(r, id, true); }); }); });
+      s.addEventListener("mouseleave", function () { ids.forEach(function (id) { roots.forEach(function (r) { light(r, id, false); }); }); });
+    });
+    // Work page: the stop for the open case study stays lit
+    var CO = { "Lucem Health": "lucem", "Vynca": "vynca", "Invitae": "invitae", "American Hospital Association": "aha", "AHA": "aha" };
+    function caseStop(d) { var m = $(".meta", d); return m ? CO[m.textContent.split("·")[0].trim()] : null; }
+    function markCurrent() {
+      var open = $$("details.case[open]"), id = null;
+      if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h && h.matches && h.matches("details.case[open]")) id = caseStop(h); }
+      if (!id && open.length) id = caseStop(open[open.length - 1]);
+      roots.forEach(function (r) { $$("li", r).forEach(function (li) { li.classList.toggle("is-cur", !!id && li.getAttribute("data-stop") === id); }); });
+    }
+    if ($("[data-cpath][data-mini]")) {
+      $$("details.case").forEach(function (d) { d.addEventListener("toggle", markCurrent); });
+      window.addEventListener("hashchange", function () { setTimeout(markCurrent, 0); });
+      markCurrent();
+    }
+  }
+
   /* ---------- go ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
@@ -1286,6 +1364,7 @@
     initConsent();
     initShots();
     initCarousels();
+    initCareerPath();
     $$("details.case").forEach(function (d) {
       d.addEventListener("toggle", function () { if (d.open) track("case_study_open", { case_id: d.id }); });
     });
