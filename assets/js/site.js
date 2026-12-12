@@ -1272,7 +1272,7 @@
 
   /* ---------- career path (home hero, Work header) ---------- */
   function initCareerPath() {
-    var roots = $$("[data-cpath]");
+    var roots = $$("[data-cpath], [data-ctl]");
     if (!roots.length) return;
     var reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
       document.documentElement.getAttribute("data-motion") === "reduced";
@@ -1282,7 +1282,7 @@
       $$('li[data-stop="' + id + '"]', root).forEach(function (li) { li.classList.toggle("is-lit", on); });
       stats(id).forEach(function (s) { s.classList.toggle("is-lit", on); });
     }
-    roots.forEach(function (root) {
+    roots.filter(function (r) { return r.hasAttribute("data-cpath"); }).forEach(function (root) {
       var svg = $(".cp-svg", root), lis = $$("li", root), mini = root.hasAttribute("data-mini"), lastW = 0;
       root.classList.add("is-ready");
       if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
@@ -1305,7 +1305,7 @@
         var P = lis.map(function (li, i) {
           var t = i / (n - 1), x = x0 + (x1 - x0) * t, y = yLo - (yLo - yHi) * Math.pow(t, 1.15);
           li.className = (li.classList.contains("now") ? "now " : "") + (li.classList.contains("is-cur") ? "is-cur " : "") +
-            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : "up");
+            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : i === 0 ? "up start" : i === 1 ? "down" : "up");
           li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px";
           return [x, y];
         });
@@ -1319,6 +1319,64 @@
         }).join("");
         var d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1);
         for (k = 1; k < n; k++) { var a = P[k - 1], b = P[k], h = (b[0] - a[0]) / 2; d += " C" + (a[0] + h).toFixed(1) + " " + a[1].toFixed(1) + "," + (b[0] - h).toFixed(1) + " " + b[1].toFixed(1) + "," + b[0].toFixed(1) + " " + b[1].toFixed(1); }
+        svg.innerHTML = '<g class="cp-net">' + net + "</g>" + feeds + '<path class="cp-route" d="' + d + '"/><circle class="cp-traveler" r="5" style="offset-path:path(\'' + d + '\')"/>';
+        $$(".cp-feed, .cp-route", svg).forEach(function (p) { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1); });
+      }
+      layout();
+      if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
+      else window.addEventListener("resize", layout);
+    });
+    // Home: quiet career path. Clicking a stop shows its details in one panel (Today is shown first).
+    $$("[data-ctl]").forEach(function (root) {
+      var svg = $(".ctl-svg", root), ol = $("ol", root), panel = $(".ctl-panel", root), lis = $$("li", root), lastW = 0;
+      function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function select(li, focusPanel) {
+        lis.forEach(function (o) { var on = o === li; o.classList.toggle("is-sel", on); var a = $("a", o); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        var a = $("a", li), m = $(".tl-more", li);
+        var t = function (sel) { var e = $(sel, li); return e ? e.textContent : ""; };
+        panel.innerHTML = '<div class="p-head"><span class="p-co">' + esc(t(".tl-co")) + '</span><span class="p-yrs">' + esc(t(".tl-yrs")) + '</span><span class="p-what">' + esc(t(".tl-what")) + "</span></div>" +
+          '<div class="p-body"><span class="p-role">' + esc(t(".tl-role")) + "</span> · " + esc(t(".tl-res")) + "</div>" +
+          '<a class="p-go" href="' + esc(a.getAttribute("href")) + '">' + esc(t(".tl-go")) + " →</a>";
+        panel.classList.toggle("is-now", li.classList.contains("now"));
+        panel.hidden = false;
+        if (focusPanel) $(".p-go", panel).focus({ preventScroll: true });
+      }
+      lis.forEach(function (li, i) {
+        li.style.setProperty("--i", i);
+        var a = $("a", li), id = li.getAttribute("data-stop");
+        ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, true); }); });
+        ["mouseleave", "blur"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, false); }); });
+        a.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+          e.preventDefault(); select(li, false); track("career_stop", { stop: id });
+        });
+      });
+      select(lis[lis.length - 1], false);
+      if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
+      function layout() {
+        var W = root.clientWidth;
+        if (!W || W === lastW) return;
+        lastW = W;
+        var wide = W >= 760, n = lis.length;
+        root.classList.toggle("is-wide", wide);
+        if (!wide) { svg.innerHTML = ""; lis.forEach(function (li) { li.style.left = li.style.top = ""; li.classList.remove("up", "down", "start", "end"); }); var s = $(".is-sel", root); if (s) ol.scrollLeft = s.offsetLeft - 8; return; }
+        var H = 230, nx = W * 0.17, x0 = nx + 40, x1 = W - 24, yLo = H - 74, yHi = 70, r = 7, k;
+        root.style.setProperty("--h", H + "px");
+        function rnd() { r = r * 16807 % 2147483647; return r / 2147483647; }
+        var P = lis.map(function (li, i) {
+          var tt = i / (n - 1), x = x0 + (x1 - x0) * tt, y = yLo - (yLo - yHi) * Math.pow(tt, 1.1);
+          li.classList.toggle("up", i % 2 === 0); li.classList.toggle("down", i % 2 === 1);
+          li.classList.toggle("start", i === 0); li.classList.toggle("end", i === n - 1);
+          li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px";
+          return [x, y];
+        });
+        var pts = [], net = "";
+        for (k = 0; k < 12; k++) pts.push([8 + rnd() * (nx - 14), 24 + rnd() * (H - 48)]);
+        pts.forEach(function (p, i) { var q = pts[(i + 1 + Math.floor(rnd() * 3)) % pts.length]; net += '<line x1="' + p[0].toFixed(0) + '" y1="' + p[1].toFixed(0) + '" x2="' + q[0].toFixed(0) + '" y2="' + q[1].toFixed(0) + '"/>'; });
+        pts.forEach(function (p) { net += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="4.5"/>'; });
+        var f = P[0], feeds = pts.slice(0, 3).map(function (p) { var mx = (p[0] + f[0]) / 2; return '<path class="cp-feed" d="M' + p[0].toFixed(0) + " " + p[1].toFixed(0) + "C" + mx.toFixed(0) + " " + p[1].toFixed(0) + "," + mx.toFixed(0) + " " + f[1].toFixed(0) + "," + f[0].toFixed(0) + " " + f[1].toFixed(0) + '"/>'; }).join("");
+        var d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1);
+        for (k = 1; k < n; k++) { var A = P[k - 1], B = P[k], h = (B[0] - A[0]) / 2; d += " C" + (A[0] + h).toFixed(1) + " " + A[1].toFixed(1) + "," + (B[0] - h).toFixed(1) + " " + B[1].toFixed(1) + "," + B[0].toFixed(1) + " " + B[1].toFixed(1); }
         svg.innerHTML = '<g class="cp-net">' + net + "</g>" + feeds + '<path class="cp-route" d="' + d + '"/><circle class="cp-traveler" r="5" style="offset-path:path(\'' + d + '\')"/>';
         $$(".cp-feed, .cp-route", svg).forEach(function (p) { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1); });
       }
