@@ -1305,7 +1305,7 @@
         var P = lis.map(function (li, i) {
           var t = i / (n - 1), x = x0 + (x1 - x0) * t, y = yLo - (yLo - yHi) * Math.pow(t, 1.15);
           li.className = (li.classList.contains("now") ? "now " : "") + (li.classList.contains("is-cur") ? "is-cur " : "") +
-            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : "up");
+            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : i === 0 ? "up start" : i === 1 ? "down" : "up");
           li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px";
           return [x, y];
         });
