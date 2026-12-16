@@ -141,6 +141,8 @@
       });
     }, { threshold: 0.15 });
     targets.forEach(function (el) { io.observe(el); });
+    // printing (or saving as PDF) before scrolling down: show every bar at its full length
+    window.addEventListener("beforeprint", function () { $$(".bar .fill").forEach(function (f) { f.style.width = f.getAttribute("data-w"); }); });
   }
 
   /* ---------- filter chips ----------
