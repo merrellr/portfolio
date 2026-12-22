@@ -1333,3 +1333,61 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
   .cw-panel { right: 8px; left: 8px; width: auto; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); max-height: calc(100vh - 100px); }
 }
 @media print { .cw-fab, .cw-panel { display: none !important; } }
+
+/* ---------- Home: career by sector (sector map) ---------- */
+.smap { --label: 190px; position: relative; }
+.smap-axis { position: relative; height: 22px; margin-left: var(--label); border-bottom: 1px solid var(--line); }
+.smap-axis span { position: absolute; left: var(--x); bottom: 4px; font: 500 .75rem var(--mono); color: var(--muted); }
+.smap-rows, .smap-track { list-style: none; margin: 0; padding: 0; }
+.smap-row { display: grid; grid-template-columns: var(--label) 1fr; align-items: start; border-bottom: 1px solid var(--line); min-height: 64px; }
+.smap-sector { padding: 14px 16px 0 0; font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.smap-track { position: relative; height: 64px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 21 * 4 - 1px), var(--line) calc(100% / 21 * 4 - 1px) calc(100% / 21 * 4)); background-size: 100% 100%; }
+.smap-role { position: absolute; left: var(--s); top: 12px; width: var(--w); }
+.smap-role { margin: 0; }
+.smap-role a { display: block; text-decoration: none; color: inherit; border-radius: 6px; }
+.smap-bar { display: block; width: calc(100% - 3px); height: 12px; border-radius: 6px; background: var(--accent); opacity: .85; transition: opacity .15s, transform .15s; }
+.smap-role.smap-now .smap-bar { background: var(--warm); }
+.smap-co { display: block; margin-top: 6px; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.smap-yrs { display: block; font: 500 .6875rem var(--mono); color: var(--muted); white-space: nowrap; }
+.smap-track:has(.alt) { height: 92px; }
+.smap-track:has(.alt) .smap-role { top: 44px; }
+/* Lucem sits one year after Invitae, so its label goes above the bar */
+.smap-role.alt a { position: relative; }
+.smap-role.alt .smap-co, .smap-role.alt .smap-yrs { position: absolute; left: 0; margin: 0; }
+.smap-role.alt .smap-co { bottom: calc(100% + 20px); }
+.smap-role.alt .smap-yrs { bottom: calc(100% + 5px); }
+/* Today sits at the right edge, so its label ends at the bar's end */
+.smap-role.smap-now .smap-co, .smap-role.smap-now .smap-yrs { margin-left: -200px; text-align: right; }
+.smap-more { display: none; }
+.smap-role a:hover .smap-bar, .smap-role a:focus-visible .smap-bar, .smap-role.is-sel .smap-bar { opacity: 1; transform: scaleY(1.35); }
+.smap-role a:hover .smap-co, .smap-role a:focus-visible .smap-co, .smap-role.is-sel .smap-co { color: var(--accent); }
+.smap-role.smap-now.is-sel .smap-co { color: var(--warm); }
+.smap-role a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.smap-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: end; margin-top: 18px; padding: 14px 18px; min-height: 92px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
+.smap-panel[hidden] { display: none; }
+.smap-panel.is-now { border-left-color: var(--warm); }
+.smap-panel .p-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.smap-panel .p-co { font: 600 1rem/1.3 var(--sans); }
+.smap-panel .p-yrs { font: 500 .8125rem var(--mono); color: var(--muted); }
+.smap-panel .p-body { font-size: .9375rem; color: var(--ink-2); }
+.smap-panel .p-role { font-weight: 600; color: var(--accent); }
+.smap-panel .p-go { font-size: .875rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+/* Phone: one list per sector, every detail showing */
+@media (max-width: 720px) {
+  .smap-axis, .smap-panel { display: none !important; }
+  .smap-row { display: block; min-height: 0; padding: 14px 0; }
+  .smap-sector { display: block; padding: 0 0 8px; font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .smap-track { height: auto; background: none; display: grid; gap: 10px; }
+  .smap-role, .smap-role.alt { position: static; width: auto; }
+  .smap-role a { padding: 10px 12px 10px 14px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  .smap-role.smap-now a { border-left-color: var(--warm); }
+  .smap-bar { display: none; }
+  .smap-co { margin: 0; font-size: .9375rem; white-space: normal; }
+  .smap-track:has(.alt) { height: auto; }
+  .smap-role.alt .smap-co, .smap-role.alt .smap-yrs { position: static; }
+  .smap-role.smap-now .smap-co, .smap-role.smap-now .smap-yrs { margin-left: 0; text-align: left; }
+  .smap-more { display: block; margin-top: 4px; font-size: .8125rem; color: var(--ink-2); }
+  .smap-more > span { display: block; }
+  .smap-title { font-weight: 600; color: var(--accent); }
+  .smap-go { display: none !important; }
+}

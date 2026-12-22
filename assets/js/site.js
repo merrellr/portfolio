@@ -1356,7 +1356,7 @@
         panel.innerHTML = '<div class="p-head"><span class="p-co">' + esc(t(".tl-co")) + '</span><span class="p-yrs">' + esc(t(".tl-yrs")) + '</span><span class="p-what">' + esc(t(".tl-what")) + "</span></div>" +
           '<div class="p-body"><span class="p-role">' + esc(t(".tl-role")) + "</span> · " + esc(t(".tl-res")) + "</div>" +
           '<a class="p-go" href="' + esc(a.getAttribute("href")) + '">' + esc(t(".tl-go")) + " →</a>";
-        panel.classList.toggle("is-now", li.classList.contains("now"));
+        panel.classList.toggle("is-now", li.classList.contains("smap-now"));
         panel.hidden = false;
         if (focusPanel) $(".p-go", panel).focus({ preventScroll: true });
       }
@@ -1425,6 +1425,30 @@
     }
   }
 
+  /* ---------- Home: career by sector. Hovering or focusing a role shows it in the panel (Today first). ---------- */
+  function initSectorMap() {
+    $$("[data-smap]").forEach(function (root) {
+      var panel = $(".smap-panel", root), roles = $$(".smap-role", root);
+      if (!panel || !roles.length) return;
+      function show(li) {
+        roles.forEach(function (r) { r.classList.toggle("is-sel", r === li); });
+        var a = $("a", li), t = function (sel) { var el = $(sel, li); return el ? el.textContent : ""; };
+        panel.classList.toggle("is-now", li.classList.contains("smap-now"));
+        panel.innerHTML = '<div class="p-head"><span class="p-co">' + esc(t(".smap-co")) + '</span><span class="p-yrs">' + esc(t(".smap-yrs")) +
+          '</span><span class="p-yrs">' + esc(li.closest(".smap-row").querySelector(".smap-sector").textContent) + "</span></div>" +
+          '<div class="p-body"><span class="p-role">' + esc(t(".smap-title")) + "</span> · " + esc(t(".smap-res")) + "</div>" +
+          '<a class="p-go" href="' + a.getAttribute("href") + '">' + esc(t(".smap-go")) + " →</a>";
+        panel.hidden = false;
+      }
+      roles.forEach(function (li) {
+        var a = $("a", li);
+        a.addEventListener("mouseenter", function () { show(li); });
+        a.addEventListener("focus", function () { show(li); });
+      });
+      show($(".smap-role.smap-now", root) || roles[roles.length - 1]);
+    });
+  }
+
   /* ---------- go ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initYears();
@@ -1432,6 +1456,7 @@
     initFilters();
     openHash();
     initReveal();
+    initSectorMap();
     initAsk();
     initCompassCorner();
     initPrefs();
