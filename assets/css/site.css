@@ -164,15 +164,15 @@ kbd {
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------- sections ---------- */
-section { padding: clamp(56px, 9vw, 104px) 0; }
-.section-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 760px; }
+section { padding: clamp(40px, 6vw, 72px) 0; }
+.section-head { display: grid; gap: 12px; margin-bottom: 28px; max-width: 760px; }
 .section-head h2 { font-size: clamp(1.875rem, 4.4vw, 2.875rem); }
 .section-head p { color: var(--ink-2); font-size: 1.125rem; margin: 0; }
 .band { background: var(--paper-2); }
 hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 /* ---------- hero ---------- */
-.hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: 32px; position: relative; }
+.hero { padding-top: clamp(32px, 5vw, 64px); padding-bottom: 32px; position: relative; }
 .hero h1 {
   font-size: clamp(2.75rem, 8.4vw, 6.5rem);
   line-height: .98;
@@ -361,7 +361,7 @@ a.cite {
 a.cite:hover { border-color: var(--accent); }
 
 /* ---------- page header ---------- */
-.page-head { padding: clamp(40px, 7vw, 80px) 0 clamp(28px, 4vw, 44px); }
+.page-head { padding: clamp(32px, 5vw, 60px) 0 clamp(24px, 3vw, 36px); }
 .page-head h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); margin: 14px 0 18px; }
 .page-head p { font-size: 1.1875rem; color: var(--ink-2); max-width: 680px; margin: 0; }
 
@@ -790,13 +790,13 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 }
 
 /* density */
-:root[data-density="compact"] section { padding: clamp(36px, 5vw, 64px) 0; }
+:root[data-density="compact"] section { padding: clamp(28px, 4vw, 48px) 0; }
 :root[data-density="compact"] .card { padding: 18px; }
 :root[data-density="compact"] .case > summary { padding: 18px; }
 :root[data-density="compact"] .case-body { padding: 16px 18px 18px; }
 :root[data-density="compact"] .role { padding: 18px 0; }
 :root[data-density="compact"] .grid { gap: 14px; }
-:root[data-density="compact"] .section-head { margin-bottom: 24px; }
+:root[data-density="compact"] .section-head { margin-bottom: 20px; }
 
 /* motion */
 :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
