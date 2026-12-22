@@ -139,7 +139,7 @@ The home page has three versions: the default, **Executive Search & Recruiters**
 (`founders`). Visitors pick one with the pills under the hero, the choice is saved in their browser, and a link with
 `?persona=search` or `?persona=founders` opens the page that way (the pill row also has "Copy a link to this view").
 
-- Text that changes (hero introduction, its buttons, the numbers strip) is written in `index.html`, one version per
+- Text that changes (hero introduction, its buttons, the numbers in the hero card) is written in `index.html`, one version per
   persona, marked `data-for="default|search|founders"`. CSS shows only the matching one, so nothing flashes on load.
 - The case study order, the two highlighted "How I work" habits and the five Ask questions are in `PERSONA_CONFIG`
   at the top of the persona section of `assets/js/site.js`.
