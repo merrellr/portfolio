@@ -85,6 +85,10 @@ If the script can't be reached, the form offers a pre-filled email instead.
   Question text is never sent to GA.
 - **Browser caching:** every stylesheet and script link carries `?v=<hash of the file>`. After editing anything in
   `assets/css` or `assets/js`, run `python3 tools/version-assets.py` so visitors get the new file at once.
+- **Years of experience:** numbers marked `data-yrs="all"` (product, since 2000) or `data-yrs="hc"` (healthcare,
+  since 2004) update themselves. `tools/update-years.py` rewrites them, and the home page descriptions, every
+  January 1st (`.github/workflows/update-years.yml`); `site.js` also corrects them in the browser. The resume PDF
+  does not update itself: change it in the Google Doc and replace `assets/Robert-Merrell-Resume.pdf`.
 - **Link previews:** `assets/img/og.png` (1200×630) is the image LinkedIn and others show when the site is shared.
 - **Search engines:** `sitemap.xml` and `robots.txt`. Submit the sitemap in Google Search Console.
 - The footer year is set by `site.js` from the visitor's clock, so it updates on its own every January.
