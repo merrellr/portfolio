@@ -104,6 +104,23 @@
     $$(".mod-key").forEach(function (k) { k.textContent = mac ? "⌘" : "Ctrl"; });
   }
 
+  /* ---------- years of experience: product since 2000, healthcare full time since 2004 ---------- */
+  // tools/update-years.py rewrites the numbers in the HTML each January; this keeps them right in between.
+  var YRS_SINCE = { all: 2000, hc: 2004 };
+  function initYears() {
+    var y = new Date().getFullYear();
+    $$("[data-yrs]").forEach(function (el) {
+      var since = YRS_SINCE[el.getAttribute("data-yrs")];
+      if (!since) return;
+      var n = y - since;
+      if (el.hasAttribute("data-count")) {
+        if (n <= parseFloat(el.getAttribute("data-count"))) return;
+        el.setAttribute("data-count", n);
+        el.textContent = (el.getAttribute("data-prefix") || "") + n + (el.getAttribute("data-suffix") || "");
+      } else if (n > parseInt(el.textContent, 10)) el.textContent = n;
+    });
+  }
+
   /* ---------- reveal, counters, bars ---------- */
   function animateCount(el) {
     var target = parseFloat(el.getAttribute("data-count"));
@@ -1410,6 +1427,7 @@
 
   /* ---------- go ---------- */
   document.addEventListener("DOMContentLoaded", function () {
+    initYears();
     initNav();
     initFilters();
     openHash();

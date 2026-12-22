@@ -1,0 +1,26 @@
+# Each January 1st, bumps the years of experience in the HTML (tools/update-years.py) and commits to main,
+# which republishes the site. site.js also corrects the numbers in the browser, so a late run shows no stale text.
+name: Update years of experience
+
+on:
+  schedule:
+    - cron: "17 6 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the numbers
+        run: python3 tools/update-years.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "Already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Years of experience for $(date +%Y)"
+          git push
