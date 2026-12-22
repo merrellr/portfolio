@@ -1359,6 +1359,13 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
 /* Today sits at the right edge, so its label ends at the bar's end */
 .smap-role.smap-now .smap-co, .smap-role.smap-now .smap-yrs { margin-left: -200px; text-align: right; }
 .smap-more { display: none; }
+.smap-tag { display: none; }
+.smap-startup .smap-bar { background: repeating-linear-gradient(135deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 55%, var(--paper)) 5px 9px); }
+.smap-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: flex-end; margin: 0 0 10px; font-size: .8125rem; color: var(--muted); }
+.smap-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.smap-key { display: inline-block; width: 26px; height: 10px; border-radius: 5px; background: var(--accent); opacity: .85; }
+.smap-key-startup { background: repeating-linear-gradient(135deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 55%, var(--paper)) 5px 9px); }
+.smap-key-now { background: var(--warm); }
 .smap-role a:hover .smap-bar, .smap-role a:focus-visible .smap-bar, .smap-role.is-sel .smap-bar { opacity: 1; transform: scaleY(1.35); }
 .smap-role a:hover .smap-co, .smap-role a:focus-visible .smap-co, .smap-role.is-sel .smap-co { color: var(--accent); }
 .smap-role.smap-now.is-sel .smap-co { color: var(--warm); }
@@ -1374,7 +1381,8 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
 .smap-panel .p-go { font-size: .875rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
 /* Phone: one list per sector, every detail showing */
 @media (max-width: 720px) {
-  .smap-axis, .smap-panel { display: none !important; }
+  .smap-axis, .smap-panel, .smap-legend { display: none !important; }
+  .smap-tag { display: inline; color: var(--accent); font-weight: 600; }
   .smap-row { display: block; min-height: 0; padding: 14px 0; }
   .smap-sector { display: block; padding: 0 0 8px; font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .smap-track { height: auto; background: none; display: grid; gap: 10px; }
