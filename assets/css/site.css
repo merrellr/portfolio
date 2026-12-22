@@ -1308,7 +1308,8 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
 .smap-role.alt .smap-co { bottom: calc(100% + 20px); }
 .smap-role.alt .smap-yrs { bottom: calc(100% + 5px); }
 /* Today sits at the right edge, so its label ends at the bar's end */
-.smap-role.smap-now .smap-co, .smap-role.smap-now .smap-yrs { margin-left: -200px; text-align: right; }
+/* a short bar at the right edge (NAHQ) keeps its label right-aligned to the bar's end */
+.smap-role.smap-end .smap-co, .smap-role.smap-end .smap-yrs { margin-left: -200px; text-align: right; }
 .smap-more { display: none; }
 .smap-tag { display: none; }
 .smap-startup .smap-bar { background: repeating-linear-gradient(135deg, var(--accent) 0 5px, color-mix(in srgb, var(--accent) 55%, var(--paper)) 5px 9px); }
@@ -1344,7 +1345,7 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
   .smap-co { margin: 0; font-size: .9375rem; white-space: normal; }
   .smap-track:has(.alt) { height: auto; }
   .smap-role.alt .smap-co, .smap-role.alt .smap-yrs { position: static; }
-  .smap-role.smap-now .smap-co, .smap-role.smap-now .smap-yrs { margin-left: 0; text-align: left; }
+  .smap-role.smap-end .smap-co, .smap-role.smap-end .smap-yrs { margin-left: 0; text-align: left; }
   .smap-more { display: block; margin-top: 4px; font-size: .8125rem; color: var(--ink-2); }
   .smap-more > span { display: block; }
   .smap-title { font-weight: 600; color: var(--accent); }
