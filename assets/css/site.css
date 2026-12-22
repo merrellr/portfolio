@@ -474,6 +474,23 @@ a.cite:hover { border-color: var(--accent); }
 .mh-topics span { font: 500 .75rem/1 var(--sans); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
 @media (max-width: 760px) { .newsletter .side.masthead { border-left: 0; border-top: 1px solid var(--line); } }
 @media (max-width: 760px) { .newsletter { grid-template-columns: 1fr; } }
+
+/* The book (Writing page): its cover beside the details; on phones the cover sits above them */
+.book-card { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); align-items: center; padding: clamp(24px, 4vw, 44px); margin-bottom: 22px; scroll-margin-top: 88px; }
+.book-cover { display: block; }
+.book-cover img { display: block; width: 100%; height: auto; border-radius: 4px 8px 8px 4px; box-shadow: 0 18px 36px rgb(0 0 0 / .22), 0 3px 8px rgb(0 0 0 / .12); transition: transform .25s; }
+.book-card:hover .book-cover img { transform: translateY(-3px); }
+.book-card h2 { font-size: clamp(30px, 4vw, 44px); margin: 12px 0 6px; }
+.book-sub { margin: 0 0 14px; color: var(--muted); font-size: 1.0625rem; }
+.book-blurb { margin: 0; color: var(--ink-2); font-size: 18px; }
+.book-stats { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.book-stats li { margin: 0; color: var(--muted); font-size: .875rem; }
+.book-stats b { font: 600 1.5rem/1 var(--serif); color: var(--ink); margin-right: 2px; }
+:root[data-style="lab"] .book-stats b { font-family: var(--mono); letter-spacing: -.04em; }
+.book-card .btn-row { margin-top: 22px; }
+@media (max-width: 640px) { .book-card { grid-template-columns: 1fr; } .book-cover { width: min(170px, 50%); } }
+@media (prefers-reduced-motion: reduce) { .book-cover img { transition: none; } }
+@media print { .book-cover img { box-shadow: none; } }
 .framework img { border-radius: 10px; border: 1px solid var(--line); background: #fff; margin-bottom: 18px; }
 .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; }
 .tiers span { height: 6px; border-radius: 3px; background: var(--paper-2); }
