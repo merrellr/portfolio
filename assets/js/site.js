@@ -783,6 +783,7 @@
         el.classList.toggle("persona-in", true);
       });
     }
+    frameCases();   // work page: order and picks only; the chart filters are left alone
   }
 
   function copyPersonaLink() {
@@ -1289,98 +1290,477 @@
     });
   }
 
-  /* ---------- career path (Work header) ---------- */
-  function initCareerPath() {
-    var roots = $$("[data-cpath]");
-    if (!roots.length) return;
-    var reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
-      document.documentElement.getAttribute("data-motion") === "reduced";
-    var NS = "http://www.w3.org/2000/svg";
-    function light(root, id, on) {
-      $$('li[data-stop="' + id + '"]', root).forEach(function (li) { li.classList.toggle("is-lit", on); });
+  /* ================================================================
+     Two career charts and the case study grid they filter.
+     State lives in three places, and none of them writes another's:
+       persona (the "lens" preference)   framing only: order and "picked" emphasis (frameCases)
+       home timeline selection           smapState.sel, a role key; links to /work?org=key
+       work page filters                 casesState.org (trajectory stop) and casesState.theme (chip)
+     The URL carries the work page filters as ?org= and ?filter=, so a link from the home
+     timeline opens the grid already filtered. Nothing here changes the persona.
+     ================================================================ */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 768px)") : { matches: true, addEventListener: function () {} };
+  function svgEl(name, attrs, parent) {
+    var el = document.createElementNS(SVGNS, name);
+    Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function onWideChange(fn) {
+    if (WIDE.addEventListener) WIDE.addEventListener("change", fn); else if (WIDE.addListener) WIDE.addListener(fn);
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function visible(el) { return !!(el && el.isConnected && el.getClientRects().length); }
+
+  /* ---------- Home: career by sector ----------
+     Each role is a button. Hover or focus previews it in the detail card; a click (or Enter)
+     selects it, marks the card Selected and offers its case studies. Arrow keys move between
+     roles in date order (one tab stop for the whole chart). Below 768px the same buttons are
+     stacked cards and the selected one opens in place. */
+  var smapState = { sel: "" };
+
+  function initSectorMap() {
+    var root = $("[data-smap]");
+    if (!root) return;
+    var panel = $(".smap-panel", root), grid = $(".smap-grid", root), plot = $(".smap-plot", root);
+    var roles = $$(".smap-role", root);
+    var thisYear = new Date().getFullYear();
+    var END = Math.max(+root.getAttribute("data-end") || thisYear + 1, thisYear + 1);
+    var SPLIT = 2021;   // one scale for 2006 to 2021, a scale twice as wide from 2021 (four roles overlap there)
+    function x(y) { return y <= SPLIT ? 0.5 * (y - 2006) / (SPLIT - 2006) : 0.5 + 0.5 * (y - SPLIT) / (END - SPLIT); }
+
+    function info(li) {
+      var to = li.getAttribute("data-to");
+      return {
+        key: li.getAttribute("data-stop"),
+        from: +li.getAttribute("data-from"),
+        to: to === "today" ? END : +to,
+        active: to === "today",
+        co: $(".smap-co", li).textContent,
+        yrs: $(".smap-yrs", li).textContent,
+        sector: $(".smap-sector", li.closest(".smap-row")).textContent,
+        type: li.classList.contains("smap-startup") ? "Startup" : li.classList.contains("smap-own") ? "My own practice" : "Established organization",
+        title: $(".smap-title", li).textContent,
+        res: $(".smap-res", li).textContent,
+        go: $(".smap-go", li),
+        cases: +li.getAttribute("data-cases") || 0
+      };
     }
-    roots.forEach(function (root) {
-      var svg = $(".cp-svg", root), lis = $$("li", root), mini = root.hasAttribute("data-mini"), lastW = 0;
-      root.classList.add("is-ready");
-      if (!reduce) { root.classList.add("cp-anim"); setTimeout(function () { root.classList.remove("cp-anim"); }, 9000); }
-      lis.forEach(function (li, i) {
-        li.style.setProperty("--i", i);
-        var a = $("a", li), id = li.getAttribute("data-stop");
-        ["mouseenter", "focus"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, true); }); });
-        ["mouseleave", "blur"].forEach(function (ev) { a.addEventListener(ev, function () { light(root, id, false); }); });
-      });
-      function layout() {
-        var W = root.clientWidth, H = root.clientHeight;
-        if (!W || W === lastW) return;
-        lastW = W;
-        var narrow = W < 700, n = lis.length, r = 7;
-        function rnd() { r = r * 16807 % 2147483647; return r / 2147483647; }
-        root.classList.toggle("is-narrow", narrow);
-        var nx = W * (narrow ? 0.13 : 0.19), x0 = nx + (narrow ? 24 : 48), x1 = W - (narrow ? 12 : 24);
-        var yLo = narrow ? H * 0.64 : H - (mini ? 22 : 30), yHi = narrow ? H * 0.36 : (mini ? 48 : 62);
-        var narrowSide = ["up", "down", "up", "down", "down", "end"];
-        var P = lis.map(function (li, i) {
-          var t = i / (n - 1), x = x0 + (x1 - x0) * t, y = yLo - (yLo - yHi) * Math.pow(t, 1.15);
-          li.className = (li.classList.contains("now") ? "now " : "") + (li.classList.contains("is-cur") ? "is-cur " : "") +
-            (i === n - 1 ? "end" : narrow ? narrowSide[i] || "up" : i === 0 ? "up start" : i === 1 ? "down" : "up");
-          li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px";
-          return [x, y];
-        });
-        var pts = [], k, net = "", m = narrow ? 8 : 12, top = mini ? 14 : 20, bot = H - 10;
-        for (k = 0; k < m; k++) pts.push([8 + rnd() * (nx - 14), top + rnd() * (bot - top)]);
-        pts.forEach(function (p, i) { var q = pts[(i + 1 + Math.floor(rnd() * 3)) % m]; net += '<line x1="' + p[0].toFixed(0) + '" y1="' + p[1].toFixed(0) + '" x2="' + q[0].toFixed(0) + '" y2="' + q[1].toFixed(0) + '"/>'; });
-        pts.forEach(function (p) { net += '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + (narrow ? 3.5 : 4.5) + '"/>'; });
-        var f = P[0], feeds = pts.slice(0, 3).map(function (p) {
-          var mx = (p[0] + f[0]) / 2;
-          return '<path class="cp-feed" d="M' + p[0].toFixed(0) + " " + p[1].toFixed(0) + "C" + mx.toFixed(0) + " " + p[1].toFixed(0) + "," + mx.toFixed(0) + " " + f[1].toFixed(0) + "," + f[0].toFixed(0) + " " + f[1].toFixed(0) + '"/>';
-        }).join("");
-        var d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1);
-        for (k = 1; k < n; k++) { var a = P[k - 1], b = P[k], h = (b[0] - a[0]) / 2; d += " C" + (a[0] + h).toFixed(1) + " " + a[1].toFixed(1) + "," + (b[0] - h).toFixed(1) + " " + b[1].toFixed(1) + "," + b[0].toFixed(1) + " " + b[1].toFixed(1); }
-        svg.innerHTML = '<g class="cp-net">' + net + "</g>" + feeds + '<path class="cp-route" d="' + d + '"/><circle class="cp-traveler" r="5" style="offset-path:path(\'' + d + '\')"/>';
-        $$(".cp-feed, .cp-route", svg).forEach(function (p) { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 1); });
+    // Date order for the arrow keys; the latest role (NAHQ) is the one tab stop at first.
+    var btn = function (li) { return $(".smap-hit", li); };
+    var order = roles.slice().sort(function (a, b) { return info(a).from - info(b).from || info(a).to - info(b).to; });
+
+    // Positions come from the data, so the chart keeps itself current as years pass.
+    roles.forEach(function (li) {
+      var d = info(li);
+      li.style.setProperty("--s", (x(d.from) * 100).toFixed(2) + "%");
+      li.style.setProperty("--w", ((x(d.to) - x(d.from)) * 100).toFixed(2) + "%");
+      // the detail that opens in place on phones: its case studies, when there are any
+      btn(li).setAttribute("data-tip", d.title);
+      var more = $(".smap-more", li);
+      if (d.cases && !$(".smap-cases", more)) {
+        var a = document.createElement("a");
+        a.className = "smap-cases"; a.href = "/work?org=" + d.key + "#cases";
+        a.textContent = "Show " + plural(d.cases, "case study", "case studies");
+        more.appendChild(a);
       }
-      layout();
-      if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
-      else window.addEventListener("resize", layout);
     });
-    // Work page: the stop for the open case study stays lit
-    var CO = { "Lucem Health": "lucem", "Vynca": "vynca", "Invitae": "invitae", "American Hospital Association": "aha", "AHA": "aha" };
-    function caseStop(d) { var m = $(".meta", d); return m ? CO[m.textContent.split("·")[0].trim()] : null; }
-    function markCurrent() {
-      var open = $$("details.case[open]"), id = null;
-      if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h && h.matches && h.matches("details.case[open]")) id = caseStop(h); }
-      if (!id && open.length) id = caseStop(open[open.length - 1]);
-      roots.forEach(function (r) { $$("li", r).forEach(function (li) { li.classList.toggle("is-cur", !!id && li.getAttribute("data-stop") === id); }); });
+
+    // Gridlines and year labels: an SVG drawn at the chart's real pixel size (crisp at any width).
+    function drawGrid() {
+      if (!grid || !WIDE.matches) return;
+      var track = $(".smap-track", root);
+      var left = track.getBoundingClientRect().left - plot.getBoundingClientRect().left;
+      var w = track.clientWidth, h = plot.clientHeight;
+      grid.setAttribute("width", plot.clientWidth); grid.setAttribute("height", h);
+      grid.setAttribute("viewBox", "0 0 " + plot.clientWidth + " " + h);
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+      var ticks = [2006, 2010, 2014, 2018, 2021];
+      for (var y = SPLIT + 1; y < END; y++) ticks.push(y);
+      ticks.forEach(function (yr) {
+        var px = Math.round(left + x(yr) * w) + 0.5;
+        svgEl("line", { x1: px, x2: px, y1: 22, y2: h, "class": yr === SPLIT ? "g-split" : "g-line" }, grid);
+        var t = svgEl("text", { x: px, y: 13, "class": "g-yr", "text-anchor": yr === 2006 ? "start" : "middle" }, grid);
+        t.textContent = yr;
+      });
+      var px = Math.round(left + w) - 0.5;
+      svgEl("line", { x1: px, x2: px, y1: 22, y2: h, "class": "g-today" }, grid);
+      var t = svgEl("text", { x: px, y: 13, "class": "g-yr g-now", "text-anchor": "end" }, grid);
+      t.textContent = "Today";
+      svgEl("line", { x1: left, x2: left + w, y1: 22.5, y2: 22.5, "class": "g-axis" }, grid);
     }
-    if ($("[data-cpath][data-mini]")) {
-      $$("details.case").forEach(function (d) { d.addEventListener("toggle", markCurrent); });
-      window.addEventListener("hashchange", function () { setTimeout(markCurrent, 0); });
-      markCurrent();
+
+    // Labels: below the bar, right aligned when they would run past Today, and lifted above
+    // the bar when they would touch the label before them in the same row.
+    function placeLabels() {
+      if (!WIDE.matches) return;
+      $$(".smap-track", root).forEach(function (track) {
+        var w = track.clientWidth, placed = [], up = false;
+        $$(".smap-role", track).sort(function (a, b) { return info(a).from - info(b).from; }).forEach(function (li) {
+          var lbl = $(".smap-lbl", li);
+          li.classList.remove("lbl-end", "lbl-up");
+          var lw = lbl.offsetWidth, s = x(info(li).from) * w, e = x(info(li).to) * w;
+          var l0 = s;
+          if (s + lw > w) { li.classList.add("lbl-end"); l0 = e - lw; }
+          li.classList.toggle("tip-end", s + 270 > w);
+          var hit = placed.some(function (p) { return !p.up && l0 < p.r + 14 && l0 + lw > p.l - 14; });
+          if (hit) { li.classList.add("lbl-up"); up = true; }
+          placed.push({ l: l0, r: l0 + lw, up: hit });
+        });
+        track.classList.toggle("has-up", up);
+      });
+    }
+    function layout() { placeLabels(); drawGrid(); }
+
+    // Detail card. mode: "selected", "preview" or "current" (nothing selected yet).
+    var shown = "";
+    function show(li, mode) {
+      if (!panel) return;
+      var d = info(li);
+      // Rebuild only on a real change, so a blur or mouseleave never swaps out a button mid click.
+      if (shown === d.key + mode) return;
+      shown = d.key + mode;
+      panel.hidden = false;
+      panel.classList.toggle("is-sel", mode === "selected");
+      panel.classList.toggle("is-now", d.active);
+      var badge = { selected: "Selected", preview: "Preview", current: "Current role" }[mode];
+      var links = '<a class="p-go" href="' + esc(d.go.getAttribute("href")) + '">' + esc(d.go.textContent) + "</a>";
+      if (d.cases) links = '<a class="p-go p-cases" href="/work?org=' + d.key + '#cases">Show ' + plural(d.cases, "case study", "case studies") + "</a>" + links;
+      panel.innerHTML =
+        '<div class="p-head"><span class="p-badge">' + badge + "</span>" +
+        '<span class="p-co">' + esc(d.co) + '</span><span class="p-yrs">' + esc(d.yrs) + "</span>" +
+        '<span class="p-sector">' + esc(d.sector) + " · " + esc(d.type) + (d.active ? ' · <span class="p-active">Still active</span>' : "") + "</span></div>" +
+        '<p class="p-body"><span class="p-role">' + esc(d.title) + "</span> · " + esc(d.res) + "</p>" +
+        '<div class="p-actions">' + links +
+        (mode === "selected" ? '<button type="button" class="p-clear">Clear selection</button>' : "") + "</div>";
+      var clear = $(".p-clear", panel);
+      if (clear) clear.addEventListener("click", function () { var was = smapState.sel; select(""); var b = was && btn($('[data-stop="' + was + '"]', root)); if (b) b.focus(); });
+    }
+    function resting() {
+      var li = smapState.sel ? $('.smap-role[data-stop="' + smapState.sel + '"]', root) : $(".smap-role.smap-active", root);
+      if (li) show(li, smapState.sel ? "selected" : "current");
+    }
+    var live = document.createElement("p");
+    live.className = "sr-only"; live.setAttribute("aria-live", "polite"); root.appendChild(live);
+
+    function select(key) {
+      smapState.sel = key;
+      roles.forEach(function (li) {
+        var on = li.getAttribute("data-stop") === key;
+        li.classList.toggle("is-sel", on);
+        btn(li).setAttribute("aria-pressed", on ? "true" : "false");
+        $(".smap-more", li).hidden = !on;
+      });
+      root.classList.toggle("has-sel", !!key);
+      resting();
+      var li = key && $('.smap-role[data-stop="' + key + '"]', root);
+      live.textContent = li ? "Selected " + info(li).co + ", " + info(li).yrs : "Selection cleared";
+      if (key) track("timeline_select", { role: key });
+    }
+    function rove(to) {
+      order.forEach(function (li) { btn(li).tabIndex = li === to ? 0 : -1; });
+      btn(to).focus();
+    }
+
+    order.forEach(function (li, i) {
+      var b = btn(li);
+      b.tabIndex = -1;
+      b.addEventListener("click", function () { select(smapState.sel === li.getAttribute("data-stop") ? "" : li.getAttribute("data-stop")); });
+      b.addEventListener("mouseenter", function () { if (WIDE.matches && smapState.sel !== li.getAttribute("data-stop")) show(li, "preview"); });
+      b.addEventListener("mouseleave", resting);
+      b.addEventListener("focus", function () { if (WIDE.matches && smapState.sel !== li.getAttribute("data-stop")) show(li, "preview"); });
+      b.addEventListener("blur", resting);
+      b.addEventListener("keydown", function (e) {
+        var j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: order.length - 1 }[e.key];
+        if (j === undefined) { if (e.key === "Escape" && smapState.sel) { e.preventDefault(); select(""); } return; }
+        e.preventDefault();
+        rove(order[(j + order.length) % order.length]);
+      });
+    });
+    if (!order.some(function (li) { return btn(li).tabIndex === 0; })) btn(order[order.length - 1]).tabIndex = 0;
+
+    root.classList.add("is-ready");
+    resting();
+    layout();
+    if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(root);
+    onWideChange(function () { layout(); resting(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  }
+
+  /* ---------- Work: career trajectory ----------
+     Six milestones on one rising route, evenly spaced so every label has the same room. Each
+     milestone is a toggle button that filters the case studies by organization. Below 768px
+     the same buttons are a stacked list. */
+  function initCareerPath() {
+    var nav = $("[data-cpath]");
+    if (!nav) return;
+    var svg = $(".cp-svg", nav), ol = $("ol", nav), items = $$("li", ol);
+    var nodes = items.map(function (li) { return $(".cp-node", li); });
+    if (items.length < 2) return;
+
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      nav.classList.toggle("is-list", !WIDE.matches);
+      if (!WIDE.matches) { items.forEach(function (li) { li.style.left = li.style.top = ""; }); return; }
+      var W = nav.clientWidth, H = 150, n = items.length;
+      // Inset the first and last stops by half their label, so nothing clips at either edge.
+      var half = function (li) { return Math.max($(".cp-lbl b", li).offsetWidth, $(".cp-yr", li).offsetWidth) / 2 + 4; };
+      var x0 = Math.max(half(items[0]), 28), x1 = W - Math.max(half(items[n - 1]), 28);
+      var pts = items.map(function (li, i) {
+        var t = i / (n - 1);
+        return { x: x0 + (x1 - x0) * t, y: 104 - 46 * t + 6 * Math.sin(t * Math.PI * 2) };
+      });
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      // A quiet lead in from the margin: dotted, and it stops well short of the first stop.
+      if (x0 > 60) svgEl("path", { d: "M2 " + (pts[0].y + 10) + " Q" + (x0 * 0.45) + " " + (pts[0].y + 8) + " " + (x0 - 26) + " " + (pts[0].y + 2), "class": "cp-lead" }, svg);
+      var d = "M" + pts[0].x + " " + pts[0].y;
+      for (var i = 0; i < n - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += " C" + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + " " + (p1.y + (p2.y - p0.y) / 6).toFixed(1) + " " +
+          (p2.x - (p3.x - p1.x) / 6).toFixed(1) + " " + (p2.y - (p3.y - p1.y) / 6).toFixed(1) + " " + p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+      }
+      svgEl("path", { d: d, "class": "cp-route" }, svg);
+      items.forEach(function (li, i) {
+        li.style.left = pts[i].x + "px"; li.style.top = pts[i].y + "px";
+        li.classList.toggle("start", i === 0); li.classList.toggle("end", i === n - 1);
+      });
+    }
+
+    // Arrow keys move between milestones; one tab stop for the route.
+    function rove(i) { nodes.forEach(function (b, j) { b.tabIndex = j === i ? 0 : -1; }); nodes[i].focus(); }
+    nodes.forEach(function (b, i) {
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.addEventListener("click", function () {
+        var key = items[i].getAttribute("data-stop");
+        setCaseFilter({ org: casesState.org === key ? "" : key }, b, "trajectory");
+      });
+      b.addEventListener("keydown", function (e) {
+        var j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: nodes.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        rove((j + nodes.length) % nodes.length);
+      });
+    });
+
+    // An open case study lights its milestone (separate from the filter ring).
+    function markCurrent() {
+      var open = $$("details.case[open]").filter(function (d) { return !d.hidden; }).pop();
+      var key = open ? open.getAttribute("data-org") : "";
+      items.forEach(function (li) { li.classList.toggle("is-cur", li.getAttribute("data-stop") === key); });
+    }
+    $$("details.case").forEach(function (d) { d.addEventListener("toggle", markCurrent); });
+
+    nav.classList.add("is-ready");
+    draw(); markCurrent();
+    if (window.ResizeObserver) { var lastW = 0; new ResizeObserver(function () { if (nav.clientWidth !== lastW) { lastW = nav.clientWidth; draw(); } }).observe(nav); }
+    onWideChange(draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+
+  /* ---------- Work: the case study grid, its filter bar and the persona framing ---------- */
+  var casesState = { org: "", theme: "all", ready: false };
+  var CASE_ORGS = {
+    allscripts: "ECIN / Allscripts", aha: "American Hospital Association", vynca: "Vynca", invitae: "Invitae",
+    lucem: "Lucem Health", nahq: "NAHQ", "product-advisory": "Product Advisory"
+  };
+  // Persona framing for the work page: which groups come first and which cases are picked.
+  var CASES_FRAMING = {
+    search: { groups: ["AI & data products", "Invitae", "Vynca", "American Hospital Association", "Toolkits", "Maker & family products", "Games"], picks: ["order-flow", "task-manager", "aha-guide", "early-detection"] },
+    founders: { groups: ["AI & data products", "Toolkits", "Maker & family products", "Games", "Invitae", "Vynca", "American Hospital Association"], picks: ["guided-lms", "pa-assessment", "datum", "ai-coach"] }
+  };
+  var lastFilterTrigger = null;
+
+  function caseEls() {
+    var list = $("#cases");
+    return list ? { list: list, items: $$("[data-tags][data-org]", list), groups: $$("[data-group]", list) } : null;
+  }
+  function themeLabel(f) {
+    var c = $('[data-cases-filter] .chip[data-filter="' + f + '"]');
+    return c ? c.firstChild.textContent.trim() : f;
+  }
+  function matches(item, st) {
+    var tags = " " + item.getAttribute("data-tags") + " ";
+    return (!st.org || item.getAttribute("data-org") === st.org) && (st.theme === "all" || tags.indexOf(" " + st.theme + " ") > -1);
+  }
+
+  // One place applies the filters. opts.focus: where focus goes after the change (or null to leave it).
+  function setCaseFilter(next, trigger, source) {
+    var els = caseEls();
+    if (!els) return;
+    if ("org" in next) casesState.org = CASE_ORGS[next.org] ? next.org : "";
+    if ("theme" in next) casesState.theme = next.theme || "all";
+    if (trigger && (casesState.org || casesState.theme !== "all")) lastFilterTrigger = trigger;
+    var st = casesState, shown = 0;
+    els.items.forEach(function (i) { var hit = matches(i, st); i.hidden = !hit; if (hit) shown++; });
+    els.groups.forEach(function (g) { g.hidden = !$$("[data-tags]", g).some(function (i) { return !i.hidden; }); });
+
+    // theme chips: pressed state, and counts that respect the stop filter
+    $$("[data-cases-filter] .chip").forEach(function (c) {
+      var f = c.getAttribute("data-filter");
+      c.setAttribute("aria-pressed", f === st.theme ? "true" : "false");
+      var n = els.items.filter(function (i) { return matches(i, { org: st.org, theme: f }); }).length;
+      var badge = $(".n", c);
+      if (!badge) { badge = document.createElement("span"); badge.className = "n"; c.appendChild(badge); }
+      badge.textContent = n;
+    });
+    // trajectory: active ring and counts
+    $$("[data-cpath] li").forEach(function (li) {
+      var key = li.getAttribute("data-stop"), on = key === st.org;
+      li.classList.toggle("is-active", on);
+      $(".cp-node", li).setAttribute("aria-pressed", on ? "true" : "false");
+      var n = els.items.filter(function (i) { return i.getAttribute("data-org") === key; }).length;
+      var cn = $("[data-cp-n]", li);
+      if (cn) cn.textContent = n ? plural(n, "case study", "case studies") : "No case studies yet";
+    });
+    $("[data-cpath]") && $("[data-cpath]").classList.toggle("has-active", !!st.org);
+
+    renderFilterBar(shown, els.items.length);
+    if (casesState.ready) {
+      syncUrl();
+      if (source) track("filter", { list: "cases", source: source, org: st.org || "all", filter: st.theme });
     }
   }
 
-  /* ---------- Home: career by sector. Hovering or focusing a role shows it in the panel (Today first). ---------- */
-  function initSectorMap() {
-    $$("[data-smap]").forEach(function (root) {
-      var panel = $(".smap-panel", root), roles = $$(".smap-role", root);
-      if (!panel || !roles.length) return;
-      function show(li) {
-        roles.forEach(function (r) { r.classList.toggle("is-sel", r === li); });
-        var a = $("a", li), t = function (sel) { var el = $(sel, li); return el ? el.textContent : ""; };
-        panel.classList.toggle("is-now", li.classList.contains("smap-now"));
-        panel.innerHTML = '<div class="p-head"><span class="p-co">' + esc(t(".smap-co")) + '</span><span class="p-yrs">' + esc(t(".smap-yrs")) +
-          '</span><span class="p-yrs">' + esc(li.closest(".smap-row").querySelector(".smap-sector").textContent) + "</span></div>" +
-          '<div class="p-body"><span class="p-role">' + esc(t(".smap-title")) + "</span> · " + esc(t(".smap-res")) + "</div>" +
-          '<a class="p-go" href="' + a.getAttribute("href") + '">' + esc(t(".smap-go")) + " →</a>";
-        panel.hidden = false;
-      }
-      roles.forEach(function (li) {
-        var a = $("a", li);
-        a.addEventListener("mouseenter", function () { show(li); });
-        a.addEventListener("focus", function () { show(li); });
+  function renderFilterBar(shown, total) {
+    var bar = $("[data-filter-bar]");
+    if (!bar) return;
+    var st = casesState, any = !!st.org || st.theme !== "all";
+    var chips = $("[data-fb-chips]", bar);
+    chips.innerHTML = "";
+    function chip(kind, label, clear) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "fb-chip"; b.setAttribute("data-fb-kind", kind);
+      b.setAttribute("aria-label", "Remove filter: " + label);
+      b.innerHTML = '<span class="fb-k">' + (kind === "org" ? "Role" : "Theme") + "</span> " + esc(label) + ' <span class="fb-x" aria-hidden="true">×</span>';
+      b.addEventListener("click", function () {
+        var sib = li.nextElementSibling || li.previousElementSibling;
+        var sibKind = sib && $(".fb-chip", sib).getAttribute("data-fb-kind");
+        setCaseFilter(clear, null, "chip");
+        // focus: the chip that took this one's place, else the matching control
+        var again = sibKind && $('.fb-chip[data-fb-kind="' + sibKind + '"]', bar);
+        restoreFocus(again);
       });
-      show($(".smap-role.smap-now", root) || roles[roles.length - 1]);
+      li.appendChild(b); chips.appendChild(li);
+    }
+    if (st.org) chip("org", CASE_ORGS[st.org], { org: "" });
+    if (st.theme !== "all") chip("theme", themeLabel(st.theme), { theme: "all" });
+    chips.hidden = !any;
+    $$("[data-fb-reset]").forEach(function (b) { if (b.closest("[data-filter-bar]")) b.hidden = !any; });
+    $("[data-fb-status]", bar).textContent = any
+      ? "Showing " + shown + " of " + plural(total, "case study", "case studies")
+      : "Showing all " + plural(total, "case study", "case studies");
+
+    var empty = $("[data-fb-empty]");
+    if (empty) {
+      empty.hidden = shown > 0;
+      if (!shown) {
+        var why = $("[data-fb-empty-why]", empty), res = st.org && $('[data-cpath] li[data-stop="' + st.org + '"] .cp-res');
+        var bits = [];
+        if (st.org) bits.push(CASE_ORGS[st.org]);
+        if (st.theme !== "all") bits.push(themeLabel(st.theme));
+        why.innerHTML = "Nothing here for " + esc(bits.join(" with ")) + " yet." +
+          (res && !$$("#cases [data-org=\"" + st.org + "\"]").length ? ' <a href="' + esc(res.getAttribute("href")) + '">' + esc(res.textContent) + "</a>." : "");
+      }
+    }
+    var lens = window.SitePrefs ? window.SitePrefs.current().lens : "";
+    var pn = $("[data-fb-persona]", bar);
+    if (pn) {
+      pn.hidden = !CASES_FRAMING[lens];
+      if (CASES_FRAMING[lens]) $("[data-fb-persona-text]", pn).textContent = "Ordered for " + PERSONA_CONFIG[lens].name + ".";
+    }
+    // The empty state always offers both ways out; the bar shows the persona link only when one is active.
+    $$("[data-fb-personas]").forEach(function (b) { b.hidden = !CASES_FRAMING[lens] && !b.closest("[data-fb-empty]"); });
+  }
+
+  // After a reset: back to the control that set the filter, else the theme chips' "All".
+  function restoreFocus(preferred) {
+    var target = [preferred, lastFilterTrigger, $('[data-cases-filter] .chip[data-filter="all"]'), $("[data-fb-status]")].filter(visible)[0];
+    if (target) {
+      if (target === lastFilterTrigger && target.classList.contains("cp-node")) {
+        $$("[data-cpath] .cp-node").forEach(function (b) { b.tabIndex = b === target ? 0 : -1; });
+      }
+      target.focus();
+    }
+  }
+
+  function syncUrl() {
+    try {
+      var u = new URL(location.href);
+      if (casesState.org) u.searchParams.set("org", casesState.org); else u.searchParams.delete("org");
+      if (casesState.theme !== "all") u.searchParams.set("filter", casesState.theme); else u.searchParams.delete("filter");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* the filter still applies */ }
+  }
+
+  // Persona framing: reorder groups and badge picks. It never hides a card.
+  function frameCases() {
+    var els = caseEls();
+    if (!els) return;
+    var lens = window.SitePrefs ? window.SitePrefs.current().lens : "";
+    var cfg = CASES_FRAMING[lens];
+    if (!els.list._order) els.list._order = els.groups.slice();
+    var groups = els.list._order.slice();
+    if (cfg) {
+      var name = function (g) { var h = $("header h3", g); return h ? h.textContent.trim() : ""; };
+      groups.sort(function (a, b) {
+        var ia = cfg.groups.indexOf(name(a)), ib = cfg.groups.indexOf(name(b));
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+    }
+    var anchor = els.groups[els.groups.length - 1].nextSibling;
+    groups.forEach(function (g) { els.list.insertBefore(g, anchor); });
+    els.items.forEach(function (i) {
+      var on = !!cfg && cfg.picks.indexOf(i.id) > -1, tag = $(".pick-tag", i);
+      i.classList.toggle("is-pick", on);
+      if (on && !tag) {
+        tag = document.createElement("span"); tag.className = "pick-tag";
+        var meta = $(".meta", i); if (meta) meta.parentNode.insertBefore(tag, meta);
+      }
+      if (tag) { tag.hidden = !on; if (on) tag.textContent = "Picked for " + PERSONA_CONFIG[lens].name; }
     });
+    if (casesState.ready) setCaseFilter({}, null, null);
+  }
+
+  function initCaseFilters() {
+    var els = caseEls();
+    if (!els || !$("[data-filter-bar]")) return;
+    $$("[data-cases-filter] .chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var f = c.getAttribute("data-filter");
+        setCaseFilter({ theme: f }, c, "theme");
+      });
+    });
+    $$("[data-fb-reset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var back = lastFilterTrigger;
+        setCaseFilter({ org: "", theme: "all" }, null, "reset");
+        restoreFocus(back);
+      });
+    });
+    $$("[data-fb-personas]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var inEmpty = !!b.closest("[data-fb-empty]");
+        setPref("lens", "");
+        applyPersona(false);
+        track("persona_reset", { from: "work_filter_bar" });
+        restoreFocus(inEmpty ? $("[data-fb-reset]", $("[data-fb-empty]")) : null);
+      });
+    });
+    var q = new URLSearchParams(location.search);
+    var org = q.get("org") || "", theme = q.get("filter") || "all";
+    if (!$('[data-cases-filter] .chip[data-filter="' + theme + '"]')) theme = "all";
+    // a link to one case study wins over filters that would hide it
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.closest && target.closest("#cases")) {
+      var card = target.closest("[data-org]");
+      if (card && !matches(card, { org: CASE_ORGS[org] ? org : "", theme: theme })) { org = ""; theme = "all"; }
+    }
+    frameCases();
+    setCaseFilter({ org: org, theme: theme }, null, null);
+    casesState.ready = true;
+    if (org || theme !== "all") syncUrl();
   }
 
   /* ---------- go ---------- */
@@ -1402,6 +1782,7 @@
     initShots();
     initCarousels();
     initCareerPath();
+    initCaseFilters();
     $$("details.case").forEach(function (d) {
       d.addEventListener("toggle", function () { if (d.open) track("case_study_open", { case_id: d.id }); });
     });

@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=227f9384">
+<link rel="stylesheet" href="/assets/css/site.css?v=40a9fd28">
 <script src="/assets/js/prefs.js?v=58d8792d"></script>
-<script src="/assets/js/site.js?v=2bc5f1a3" defer></script>
+<script src="/assets/js/site.js?v=de634c48" defer></script>
 <script src="/assets/js/consent.js?v=d8d885b5"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-62QKHPVHCM"></script>
@@ -63,15 +63,16 @@
       <div class="eyebrow">Work</div>
       <h1>Case studies</h1>
       <p>Each one covers the problem, what I did and what changed. Filter by theme, or open any card for the detail.</p>
-      <nav class="cpath no-print" data-cpath data-mini aria-label="Career path, from ECIN / Allscripts in 2006 to NAHQ today">
+      <nav class="cpath no-print" data-cpath data-mini aria-label="Career path from 2006 to today. Select a stop to filter the case studies">
+        <p class="cp-hint">Select a stop to filter the case studies below.</p>
         <svg class="cp-svg" aria-hidden="true" focusable="false"></svg>
         <ol>
-          <li data-stop="allscripts"><a href="/resume#allscripts"><span class="cp-lbl"><b>ECIN / Allscripts</b> <span class="cp-yr">2006</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>ECIN / Allscripts</b><span class="cp-what">Discharge planning, utilization review, ED EMRs and concurrent coding (CDI)</span><span class="cp-role">Product Manager, 2006 to 2011</span></span></a></li>
-          <li data-stop="aha"><a href="/work#aha-guide"><span class="cp-lbl"><b>AHA</b> <span class="cp-yr">2015</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>American Hospital Association</b><span class="cp-what">Health Forum</span><span class="cp-role">Head of Product &amp; Data, 2015 to 2018</span></span></a></li>
-          <li data-stop="vynca"><a href="/work#task-manager"><span class="cp-lbl"><b>Vynca</b> <span class="cp-yr">2018</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>Vynca</b><span class="cp-what">Vynca Care: healthcare SaaS and services in advance care planning</span><span class="cp-role">Head of Product, 2018 to 2023</span></span></a></li>
-          <li data-stop="invitae"><a href="/work#order-flow"><span class="cp-lbl"><b>Invitae</b> <span class="cp-yr">2023</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>Invitae</b><span class="cp-what">Life sciences</span><span class="cp-role">Director of Product Management, 2023 to 2024</span></span></a></li>
-          <li data-stop="lucem"><a href="/work#early-detection"><span class="cp-lbl"><b>Lucem</b> <span class="cp-yr">2024</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>Lucem Health</b><span class="cp-what">Life sciences: early disease detection</span><span class="cp-role">Director of Product Management, 2024 to 2026</span></span></a></li>
-          <li data-stop="nahq" class="now"><a href="/resume#nahq"><span class="cp-lbl"><b>NAHQ</b> <span class="cp-yr">2026 – Today</span></span><span class="cp-dot" aria-hidden="true"></span><span class="cp-tip"><b>NAHQ</b><span class="cp-what">Workforce enablement in healthcare quality</span><span class="cp-role">VP of Product &amp; Portfolio Operations, 2026 to Today</span></span></a></li>
+          <li data-stop="allscripts"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-allscripts"><span class="cp-lbl"><b>ECIN / Allscripts</b><span class="cp-yr">2006 to 2011</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-allscripts"><b>ECIN / Allscripts</b><span class="cp-what">Discharge planning, utilization review, ED EMRs and concurrent coding (CDI)</span><span class="cp-role">Manager of Solutions Management · Product Manager, 2006 to 2011</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#allscripts">See ECIN / Allscripts on the resume</a></li>
+          <li data-stop="aha"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-aha"><span class="cp-lbl"><b>AHA</b><span class="cp-yr">2015 to 2018</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-aha"><b>American Hospital Association</b><span class="cp-what">Product, data and analytics strategy for Health Forum</span><span class="cp-role">Director of Product &amp; Data, 2015 to 2018</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#aha">See American Hospital Association on the resume</a></li>
+          <li data-stop="vynca"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-vynca"><span class="cp-lbl"><b>Vynca</b><span class="cp-yr">2018 to 2023</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-vynca"><b>Vynca</b><span class="cp-what">Healthcare SaaS and services for advance care planning</span><span class="cp-role">Director of Product Management &amp; Development, 2018 to 2023</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#vynca">See Vynca on the resume</a></li>
+          <li data-stop="invitae"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-invitae"><span class="cp-lbl"><b>Invitae</b><span class="cp-yr">2023 to 2024</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-invitae"><b>Invitae</b><span class="cp-what">Genetic testing and life sciences</span><span class="cp-role">Director of Product Management, 2023 to 2024</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#invitae">See Invitae on the resume</a></li>
+          <li data-stop="lucem"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-lucem"><span class="cp-lbl"><b>Lucem</b><span class="cp-yr">2024 to 2026</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-lucem"><b>Lucem Health</b><span class="cp-what">Lucem Health: early disease detection for life sciences</span><span class="cp-role">Director of Product Management, 2024 to 2026</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#lucem">See Lucem Health on the resume</a></li>
+          <li data-stop="nahq" class="cp-now"><button type="button" class="cp-node" aria-pressed="false" aria-controls="cases" aria-describedby="cp-tip-nahq"><span class="cp-lbl"><b>NAHQ</b><span class="cp-yr">2026 to Today</span></span><span class="cp-dot" aria-hidden="true"></span></button><span class="cp-tip" role="tooltip" id="cp-tip-nahq"><b>NAHQ</b><span class="cp-what">Workforce enablement in healthcare quality</span><span class="cp-role">VP of Product &amp; Portfolio Operations, 2026 to Today</span><span class="cp-n" data-cp-n></span></span><a class="cp-res" hidden href="/resume#nahq">See NAHQ on the resume</a></li>
         </ol>
       </nav>
     </div>
@@ -79,7 +80,7 @@
 
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="chips" data-filter-for="#cases" role="toolbar" aria-label="Filter case studies">
+      <div class="chips" data-cases-filter role="toolbar" aria-label="Filter case studies by theme">
         <button class="chip" data-filter="all">All</button>
         <button class="chip" data-filter="ai">AI &amp; ML</button>
         <button class="chip" data-filter="data">Data &amp; analytics</button>
@@ -89,6 +90,20 @@
         <button class="chip" data-filter="built">Built by me</button>
       </div>
 
+      <div class="filter-bar" data-filter-bar>
+        <p class="fb-status" data-fb-status aria-live="polite"></p>
+        <ul class="fb-chips" data-fb-chips aria-label="Active filters"></ul>
+        <button type="button" class="fb-reset" data-fb-reset hidden>Reset filter</button>
+        <p class="fb-persona" data-fb-persona hidden><span data-fb-persona-text></span> <button type="button" class="linklike" data-fb-personas>Show all personas</button></p>
+      </div>
+      <div class="fb-empty" data-fb-empty hidden>
+        <p class="fb-empty-msg"><b>No case studies match.</b> <span data-fb-empty-why></span></p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-fb-reset>Reset filter</button>
+          <button type="button" class="btn ghost" data-fb-personas>Show all personas</button>
+        </div>
+      </div>
+
       <div id="cases">
 
         <!-- ================= AI & data ================= -->
@@ -96,7 +111,7 @@
           <header><h3>AI &amp; data products</h3><p>Over a decade of shipping machine learning, NLP and LLM products in healthcare, each tied to a measurable outcome.</p></header>
           <div class="case-list">
 
-            <details class="card case" id="datum" data-tags="ai data built" data-ask="Datum: AI reporting you can check" data-kind="Case study" data-keywords="datum reporting bi business intelligence dashboards semantic layer metric definitions text to sql natural language analytics ai summaries verified agents alerts goals teams email mcp connector claude copilot multi-tenant saas pricing">
+            <details class="card case" id="datum" data-org="product-advisory" data-tags="ai data built" data-ask="Datum: AI reporting you can check" data-kind="Case study" data-keywords="datum reporting bi business intelligence dashboards semantic layer metric definitions text to sql natural language analytics ai summaries verified agents alerts goals teams email mcp connector claude copilot multi-tenant saas pricing">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · Built by me · In private build</div>
@@ -144,7 +159,7 @@
               </div>
             </details>
 
-            <details class="card case" id="guided-lms" data-tags="ai built" data-ask="Guided LMS: one guide, four outputs, redacted before upload" data-kind="Case study" data-keywords="guided lms build with ai ai drafted guides groq digital adoption walkthrough tutorial chrome extension practice sandbox pdf template builder lms module white label byod custom domain multi tenant licensing free pro enterprise hipaa pci redaction masking pii luhn compliance">
+            <details class="card case" id="guided-lms" data-org="product-advisory" data-tags="ai built" data-ask="Guided LMS: one guide, four outputs, redacted before upload" data-kind="Case study" data-keywords="guided lms build with ai ai drafted guides groq digital adoption walkthrough tutorial chrome extension practice sandbox pdf template builder lms module white label byod custom domain multi tenant licensing free pro enterprise hipaa pci redaction masking pii luhn compliance">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · 2026 · Built by me</div>
@@ -194,10 +209,10 @@
               </div>
             </details>
 
-            <details class="card case" id="pa-assessment" data-tags="ai built" data-ask="Product AI Assessment & Learning Platform" data-kind="Case study">
+            <details class="card case" id="pa-assessment" data-org="product-advisory" data-tags="ai built" data-ask="Product AI Assessment & Learning Platform" data-kind="Case study">
               <summary>
                 <div>
-                  <div class="meta">Product Advisory · 2025–26 · Built by me</div>
+                  <div class="meta">Product Advisory · 2025 to 2026 · Built by me</div>
                   <h3>AI skills assessment &amp; learning platform, for people and teams</h3>
                   <p>A self-assessment that places product managers by level and sends them to the learning that fits, with a team view for leaders and decision tools teams score together.</p>
                   <div class="tags"><span class="tag accent">Built by me</span><span class="tag">AI grading</span><span class="tag">Learning platform</span><span class="tag">Team analytics</span><span class="tag">Collaboration</span></div>
@@ -262,7 +277,7 @@
               </div>
             </details>
 
-            <details class="card case" id="ai-coach" data-tags="ai built" data-ask="An AI learning coach that knows where you're stuck" data-kind="Case study" data-keywords="ai coach adaptive learning practice readiness gaps tutor llm groq personalized learning loop paywall freemium">
+            <details class="card case" id="ai-coach" data-org="product-advisory" data-tags="ai built" data-ask="An AI learning coach that knows where you're stuck" data-kind="Case study" data-keywords="ai coach adaptive learning practice readiness gaps tutor llm groq personalized learning loop paywall freemium">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · 2026 · Built by me</div>
@@ -306,7 +321,7 @@
                 </div>
               </div>
             </details>
-            <details class="card case" id="read-listen-watch" data-tags="ai built" data-ask="A site that fits each reader: read, listen with read-along, or watch" data-kind="Case study" data-keywords="audio podcast narration text to speech read along accessibility video animation personalization preferences format make it yours start where you are ask ai search tours">
+            <details class="card case" id="read-listen-watch" data-org="product-advisory" data-tags="ai built" data-ask="A site that fits each reader: read, listen with read-along, or watch" data-kind="Case study" data-keywords="audio podcast narration text to speech read along accessibility video animation personalization preferences format make it yours start where you are ask ai search tours">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · 2026 · Built by me</div>
@@ -350,7 +365,7 @@
               </div>
             </details>
 
-            <details class="card case" id="ai-analytics" data-tags="ai data" data-ask="AI-powered data & analytics platform" data-kind="Case study">
+            <details class="card case" id="ai-analytics" data-org="lucem" data-tags="ai data" data-ask="AI-powered data & analytics platform" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Lucem Health · AI · Data &amp; analytics</div>
@@ -380,7 +395,7 @@
               </div>
             </details>
 
-            <details class="card case" id="emr-pipelines" data-tags="ai interop data" data-ask="AI-driven EMR integration pipelines" data-kind="Case study">
+            <details class="card case" id="emr-pipelines" data-org="lucem" data-tags="ai interop data" data-ask="AI-driven EMR integration pipelines" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Lucem Health · AI · Interoperability</div>
@@ -409,7 +424,7 @@
               </div>
             </details>
 
-            <details class="card case" id="early-detection" data-tags="ai data patient" data-ask="Early disease & device detection" data-kind="Case study">
+            <details class="card case" id="early-detection" data-org="lucem" data-tags="ai data patient" data-ask="Early disease & device detection" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Lucem Health · AI · Predictive models</div>
@@ -488,7 +503,7 @@
               </div>
             </details>
 
-            <details class="card case" id="care-pathways" data-tags="ai patient data" data-ask="Patient care pathways" data-kind="Case study">
+            <details class="card case" id="care-pathways" data-org="lucem" data-tags="ai patient data" data-ask="Patient care pathways" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Lucem Health · AI · Patient journeys</div>
@@ -518,7 +533,7 @@
               </div>
             </details>
 
-            <details class="card case" id="patient-matching" data-tags="ai interop" data-ask="AI patient matching" data-kind="Case study">
+            <details class="card case" id="patient-matching" data-org="vynca" data-tags="ai interop" data-ask="AI patient matching" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Vynca · AI · Identity resolution</div>
@@ -548,7 +563,7 @@
               </div>
             </details>
 
-            <details class="card case" id="document-matching" data-tags="ai patient" data-ask="ACP document matching & prioritization" data-kind="Case study">
+            <details class="card case" id="document-matching" data-org="vynca" data-tags="ai patient" data-ask="ACP document matching & prioritization" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Vynca · AI · LLMs</div>
@@ -578,7 +593,7 @@
               </div>
             </details>
 
-            <details class="card case" id="order-flow" data-tags="ai revenue" data-ask="Payer-aware order flow optimization" data-kind="Case study">
+            <details class="card case" id="order-flow" data-org="invitae" data-tags="ai revenue" data-ask="Payer-aware order flow optimization" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Invitae · AI/ML · Revenue cycle</div>
@@ -609,7 +624,7 @@
               </div>
             </details>
 
-            <details class="card case" id="appeal-letters" data-tags="ai revenue" data-ask="LLM-generated appeal letters" data-kind="Case study">
+            <details class="card case" id="appeal-letters" data-org="invitae" data-tags="ai revenue" data-ask="LLM-generated appeal letters" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Invitae · LLMs · Revenue cycle</div>
@@ -635,7 +650,7 @@
               </div>
             </details>
 
-            <details class="card case" id="data-validation" data-tags="ai data" data-ask="Data validation & alert automation" data-kind="Case study">
+            <details class="card case" id="data-validation" data-org="aha" data-tags="ai data" data-ask="Data validation & alert automation" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">American Hospital Association · ML · Data quality</div>
@@ -668,7 +683,7 @@
           <header><h3>Maker &amp; family products</h3><span class="muted mono" style="font-size:13px">Product Advisory · Built by me</span><p>Products that help kids and families make real things, designed to be simple enough for a child and trustworthy enough for a parent.</p></header>
           <div class="case-list">
 
-            <details class="card case" id="buildnest" data-tags="built" data-ask="BuildNest: a 3D design studio for kids and families" data-kind="Case study" data-keywords="buildnest 3d printing design studio voxel modder papercraft quests kids children families parents stem steam education classroom makerspace library stl export watertight slicer cura prusaslicer bambu web worker webassembly wasm manifold react three fiber accessibility touch">
+            <details class="card case" id="buildnest" data-org="product-advisory" data-tags="built" data-ask="BuildNest: a 3D design studio for kids and families" data-kind="Case study" data-keywords="buildnest 3d printing design studio voxel modder papercraft quests kids children families parents stem steam education classroom makerspace library stl export watertight slicer cura prusaslicer bambu web worker webassembly wasm manifold react three fiber accessibility touch">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · 2026 · Built by me · Beta, in development</div>
@@ -729,7 +744,7 @@
           <header><h3>Games</h3><span class="muted mono" style="font-size:13px">Product Advisory · Built by me</span><p>Small, thoughtful games built with the same care as the products: clear onboarding, honest scoring and play that works on any phone or laptop.</p></header>
           <div class="case-list">
 
-            <details class="card case" id="off-the-clock" data-tags="built" data-ask="Off the Clock: six small, thinky browser games" data-kind="Case study" data-keywords="off the clock games browser games puzzle merge jar strata stackwise bloom roadmap sprint planning daily flip tutorial onboarding leaderboard share card casual mobile touch keyboard accessibility canvas">
+            <details class="card case" id="off-the-clock" data-org="product-advisory" data-tags="built" data-ask="Off the Clock: six small, thinky browser games" data-kind="Case study" data-keywords="off the clock games browser games puzzle merge jar strata stackwise bloom roadmap sprint planning daily flip tutorial onboarding leaderboard share card casual mobile touch keyboard accessibility canvas">
               <summary>
                 <div>
                   <div class="meta">Product Advisory · 2026 · Built by me · Beta, in development</div>
@@ -789,7 +804,7 @@
         <div class="org-group" data-group>
           <header><h3>Toolkits</h3><span class="muted mono" style="font-size:13px">Product Advisory · Built by me</span><p>Free decision tools I designed from real product work and use with clients, plus the ten templates from my book. Each tool comes with a worked example, so no one starts from a blank page, a 60-second click-through tour, and a PDF or spreadsheet version. Signed in to Product Advisory Learning, the same tools and templates save to your account, and the scorecard can be scored as a team (see the learning platform above).</p></header>
           <div class="tool-grid">
-            <article class="card tool-card" id="tk-scorecard" data-tags="built" data-ask="Feature Prioritization Scorecard" data-kind="Case study" data-keywords="toolkit template prioritize prioritization rank features roadmap weighted scoring backlog">
+            <article class="card tool-card" id="tk-scorecard" data-org="product-advisory" data-tags="built" data-ask="Feature Prioritization Scorecard" data-kind="Case study" data-keywords="toolkit template prioritize prioritization rank features roadmap weighted scoring backlog">
               <a class="tool-shot" href="https://www.productadvisory.co/scorecard" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/scorecard.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">Interactive · about 20 minutes</div>
@@ -798,7 +813,7 @@
                 <a class="btn ghost" href="https://www.productadvisory.co/scorecard" target="_blank" rel="noopener">Open the scorecard ↗<span class="sr-only"> (opens productadvisory.co in a new tab)</span></a>
               </div>
             </article>
-            <article class="card tool-card" id="tk-ai-use-cases" data-tags="built" data-ask="AI Use Case Prioritization" data-kind="Case study" data-keywords="toolkit ai use cases ideas pilot value feasibility risk adoption where to start">
+            <article class="card tool-card" id="tk-ai-use-cases" data-org="product-advisory" data-tags="built" data-ask="AI Use Case Prioritization" data-kind="Case study" data-keywords="toolkit ai use cases ideas pilot value feasibility risk adoption where to start">
               <a class="tool-shot" href="https://www.productadvisory.co/ai-use-cases" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/ai-use-cases.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">Interactive · about 15 minutes</div>
@@ -807,7 +822,7 @@
                 <a class="btn ghost" href="https://www.productadvisory.co/ai-use-cases" target="_blank" rel="noopener">Open the tool ↗<span class="sr-only"> (opens productadvisory.co in a new tab)</span></a>
               </div>
             </article>
-            <article class="card tool-card" id="tk-build-buy" data-tags="built" data-ask="Build, Buy, or Partner Decision Matrix" data-kind="Case study" data-keywords="toolkit template build buy partner vendor make decision matrix platform cost">
+            <article class="card tool-card" id="tk-build-buy" data-org="product-advisory" data-tags="built" data-ask="Build, Buy, or Partner Decision Matrix" data-kind="Case study" data-keywords="toolkit template build buy partner vendor make decision matrix platform cost">
               <a class="tool-shot" href="https://www.productadvisory.co/build-buy-partner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/build-buy-partner.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">Interactive, PDF, Google Sheet or Excel · about 30 minutes</div>
@@ -816,7 +831,7 @@
                 <a class="btn ghost" href="https://www.productadvisory.co/build-buy-partner" target="_blank" rel="noopener">Open the tool ↗<span class="sr-only"> (opens productadvisory.co in a new tab)</span></a>
               </div>
             </article>
-            <article class="card tool-card" id="tk-impact" data-tags="built" data-ask="Organizational Impact Score" data-kind="Case study" data-keywords="toolkit template impact kpi initiatives roadmap budget prioritize">
+            <article class="card tool-card" id="tk-impact" data-org="product-advisory" data-tags="built" data-ask="Organizational Impact Score" data-kind="Case study" data-keywords="toolkit template impact kpi initiatives roadmap budget prioritize">
               <a class="tool-shot" href="https://www.productadvisory.co/impact-score" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/impact-score.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">Interactive, PDF, Google Sheet or Excel · about 30 minutes</div>
@@ -825,7 +840,7 @@
                 <a class="btn ghost" href="https://www.productadvisory.co/impact-score" target="_blank" rel="noopener">Open the tool ↗<span class="sr-only"> (opens productadvisory.co in a new tab)</span></a>
               </div>
             </article>
-            <article class="card tool-card" id="tk-readiness" data-tags="built" data-ask="AI Readiness Checklist" data-kind="Case study" data-keywords="toolkit ai readiness ready adoption maturity journey data tools guardrails governance team checklist next moves">
+            <article class="card tool-card" id="tk-readiness" data-org="product-advisory" data-tags="built" data-ask="AI Readiness Checklist" data-kind="Case study" data-keywords="toolkit ai readiness ready adoption maturity journey data tools guardrails governance team checklist next moves">
               <a class="tool-shot" href="https://www.productadvisory.co/ai-readiness" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/ai-readiness.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">Interactive · about 10 minutes</div>
@@ -834,7 +849,7 @@
                 <a class="btn ghost" href="https://www.productadvisory.co/ai-readiness" target="_blank" rel="noopener">Open the checklist ↗<span class="sr-only"> (opens productadvisory.co in a new tab)</span></a>
               </div>
             </article>
-            <article class="card tool-card" id="tk-templates" data-tags="built" data-ask="Playbook Templates" data-kind="Case study" data-keywords="toolkit templates book playbook problem statement product strategy product brief roadmap business case pilot agreement launch readiness checklist customer health score ai feature evaluation plan ai agent job description word pdf">
+            <article class="card tool-card" id="tk-templates" data-org="product-advisory" data-tags="built" data-ask="Playbook Templates" data-kind="Case study" data-keywords="toolkit templates book playbook problem statement product strategy product brief roadmap business case pilot agreement launch readiness checklist customer health score ai feature evaluation plan ai agent job description word pdf">
               <a class="tool-shot" href="https://www.productadvisory.co/playbook-templates" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/previews/playbook-templates.webp" alt="" width="1600" height="1000" loading="lazy"></a>
               <div class="tool-text">
                 <div class="meta">10 templates · 10 to 30 minutes each</div>
@@ -848,12 +863,12 @@
 
         <!-- ================= Invitae ================= -->
         <div class="org-group" data-group>
-          <header><h3>Invitae</h3><span class="muted mono" style="font-size:13px">2023–24 · Genetic testing</span><p>A $1B+ genetic information company. I owned billing, catalog, ordering and integrations, including Epic Aura bi-directional integrations that grew health-system adoption 15% in six months.</p></header>
+          <header><h3>Invitae</h3><span class="muted mono" style="font-size:13px">2023 to 2024 · Genetic testing</span><p>A $1B+ genetic information company. I owned billing, catalog, ordering and integrations, including Epic Aura bi-directional integrations that grew health-system adoption 15% in six months.</p></header>
           <div class="case-list">
-            <details class="card case" id="test-catalog" data-tags="revenue patient" data-ask="Invitae test catalog redesign" data-kind="Case study">
+            <details class="card case" id="test-catalog" data-org="invitae" data-tags="revenue patient" data-ask="Invitae test catalog redesign" data-kind="Case study">
               <summary>
                 <div>
-                  <div class="meta">Invitae · Shift-left growth</div>
+                  <div class="meta">Invitae · Shift left growth</div>
                   <h3>A test catalog for 1M physicians, not just 2,500 genetic counselors</h3>
                   <p>Making genetic test ordering usable for oncology and women's health physicians.</p>
                   <div class="metric-row"><div class="metric"><b>2,500 → 1M+</b><span>addressable ordering users</span></div></div>
@@ -880,9 +895,9 @@
 
         <!-- ================= Vynca ================= -->
         <div class="org-group" data-group>
-          <header><h3>Vynca</h3><span class="muted mono" style="font-size:13px">2018–23 · Advance care planning · Head of Product, ELT</span><p>A HIPAA-compliant SaaS and services company for advance care planning (POLST/MOLST, DNR, advance directives, healthcare power of attorney). I built the product organization from scratch and drove $33M+ in revenue.</p></header>
+          <header><h3>Vynca</h3><span class="muted mono" style="font-size:13px">2018 to 2023 · Advance care planning · Head of Product, ELT</span><p>A HIPAA-compliant SaaS and services company for advance care planning (POLST/MOLST, DNR, advance directives, healthcare power of attorney). I built the product organization from scratch and drove $33M+ in revenue.</p></header>
           <div class="case-list">
-            <details class="card case" id="task-manager" data-tags="revenue" data-ask="Vynca task manager & community connect" data-kind="Case study">
+            <details class="card case" id="task-manager" data-org="vynca" data-tags="revenue" data-ask="Vynca task manager & community connect" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">Vynca · Workflow platform</div>
@@ -912,7 +927,7 @@
               </div>
             </details>
 
-            <details class="card case" id="advance-directives" data-tags="patient" data-ask="Guided advance directives and e-signature" data-kind="Case study">
+            <details class="card case" id="advance-directives" data-org="vynca" data-tags="patient" data-ask="Guided advance directives and e-signature" data-kind="Case study">
               <summary>
                 <div>
                   <span id="e-signature"></span><span id="patient-engagement"></span>
@@ -948,9 +963,9 @@
 
         <!-- ================= AHA ================= -->
         <div class="org-group" data-group>
-          <header><h3>American Hospital Association</h3><span class="muted mono" style="font-size:13px">2015–18 · Health Forum · Head of Product &amp; Data, ELT</span><p>Health Forum is the AHA's $200M for-profit subsidiary, serving 12,000+ hospital executives. Consolidating its data infrastructure cut operating expenses by 94% in six months.</p></header>
+          <header><h3>American Hospital Association</h3><span class="muted mono" style="font-size:13px">2015 to 2018 · Health Forum · Head of Product &amp; Data, ELT</span><p>Health Forum is the AHA's $200M for-profit subsidiary, serving 12,000+ hospital executives. Consolidating its data infrastructure cut operating expenses by 94% in six months.</p></header>
           <div class="case-list">
-            <details class="card case" id="aha-guide" data-tags="data revenue" data-ask="AHA Guide & Hospital Statistics goes digital" data-kind="Case study">
+            <details class="card case" id="aha-guide" data-org="aha" data-tags="data revenue" data-ask="AHA Guide & Hospital Statistics goes digital" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">AHA · Digital transformation</div>
@@ -976,7 +991,7 @@
               </div>
             </details>
 
-            <details class="card case" id="aha-data-query" data-tags="data" data-ask="AHA Data Query" data-kind="Case study">
+            <details class="card case" id="aha-data-query" data-org="aha" data-tags="data" data-ask="AHA Data Query" data-kind="Case study">
               <summary>
                 <div>
                   <div class="meta">AHA · Self-serve analytics</div>
