@@ -1679,8 +1679,8 @@
       pn.hidden = !CASES_FRAMING[lens];
       if (CASES_FRAMING[lens]) $("[data-fb-persona-text]", pn).textContent = "Ordered for " + PERSONA_CONFIG[lens].name + ".";
     }
-    // The empty state always offers both ways out; the bar shows the persona link only when one is active.
-    $$("[data-fb-personas]").forEach(function (b) { b.hidden = !CASES_FRAMING[lens] && !b.closest("[data-fb-empty]"); });
+    // Show all personas appears only when a persona is active; with none it would do nothing.
+    $$("[data-fb-personas]").forEach(function (b) { b.hidden = !CASES_FRAMING[lens]; });
   }
 
   // After a reset: back to the control that set the filter, else the theme chips' "All".
@@ -1769,7 +1769,17 @@
     frameCases();
     setCaseFilter({ org: org, theme: theme }, null, null);
     casesState.ready = true;
-    if (org || theme !== "all") syncUrl();
+    // A link to a case on this page (Ask, a shared #anchor) while filters hide it: drop the
+    // filters, then open it and bring it into view.
+    window.addEventListener("hashchange", function () {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      var card = el && el.closest && el.closest("#cases [data-org]");
+      if (!card || matches(card, casesState)) return;
+      setCaseFilter({ org: "", theme: "all" }, null, "deep_link");
+      if (card.tagName === "DETAILS") card.open = true;
+      card.scrollIntoView({ block: "start" });
+    });
+    if (q.has("org") || q.has("filter")) syncUrl();   // also clears filters a deep link dropped
   }
 
   /* ---------- go ---------- */
