@@ -1378,11 +1378,15 @@
       while (grid.firstChild) grid.removeChild(grid.firstChild);
       var ticks = [2006, 2010, 2014, 2018, 2021];
       for (var y = SPLIT + 1; y < END; y++) ticks.push(y);
+      // Every year keeps its gridline; a year label is left out when it would crowd its
+      // neighbor or the Today label (narrow screens).
+      var lastX = -99, todayX = left + w - 44;
       ticks.forEach(function (yr) {
         var px = Math.round(left + x(yr) * w) + 0.5;
         svgEl("line", { x1: px, x2: px, y1: 22, y2: h, "class": yr === SPLIT ? "g-split" : "g-line" }, grid);
+        if (yr !== 2006 && (px - lastX < 40 || px + 18 > todayX)) return;
         var t = svgEl("text", { x: px, y: 13, "class": "g-yr", "text-anchor": yr === 2006 ? "start" : "middle" }, grid);
-        t.textContent = yr;
+        t.textContent = yr; lastX = px;
       });
       var px = Math.round(left + w) - 0.5;
       svgEl("line", { x1: px, x2: px, y1: 22, y2: h, "class": "g-today" }, grid);
@@ -1391,24 +1395,29 @@
       svgEl("line", { x1: left, x2: left + w, y1: 22.5, y2: 22.5, "class": "g-axis" }, grid);
     }
 
-    // Labels: below the bar, right aligned when they would run past Today, and lifted above
-    // the bar when they would touch the label before them in the same row.
+    // Labels: below the bar, right aligned when they would run past Today. When a label would
+    // touch one already placed in its lane, it moves to the next lane: above the bar, then a
+    // second line below. Crowded starts (2006 to 2012 on a narrow screen) need all three.
+    var LANES = ["", "lbl-up", "lbl-down2"];
     function placeLabels() {
       if (!WIDE.matches) return;
       $$(".smap-track", root).forEach(function (track) {
-        var w = track.clientWidth, placed = [], up = false;
+        var w = track.clientWidth, lanes = [[], [], []];
         $$(".smap-role", track).sort(function (a, b) { return info(a).from - info(b).from; }).forEach(function (li) {
           var lbl = $(".smap-lbl", li);
-          li.classList.remove("lbl-end", "lbl-up");
+          li.classList.remove("lbl-end", "lbl-up", "lbl-down2");
           var lw = lbl.offsetWidth, s = x(info(li).from) * w, e = x(info(li).to) * w;
           var l0 = s;
           if (s + lw > w) { li.classList.add("lbl-end"); l0 = e - lw; }
           li.classList.toggle("tip-end", s + 270 > w);
-          var hit = placed.some(function (p) { return !p.up && l0 < p.r + 14 && l0 + lw > p.l - 14; });
-          if (hit) { li.classList.add("lbl-up"); up = true; }
-          placed.push({ l: l0, r: l0 + lw, up: hit });
+          var free = function (lane) { return !lane.some(function (p) { return l0 < p.r + 14 && l0 + lw > p.l - 14; }); };
+          var k = 0;
+          while (k < LANES.length - 1 && !free(lanes[k])) k++;
+          lanes[k].push({ l: l0, r: l0 + lw });
+          if (LANES[k]) li.classList.add(LANES[k]);
         });
-        track.classList.toggle("has-up", up);
+        track.classList.toggle("has-up", lanes[1].length > 0);
+        track.classList.toggle("has-down2", lanes[2].length > 0);
       });
     }
     function layout() { placeLabels(); drawGrid(); }
