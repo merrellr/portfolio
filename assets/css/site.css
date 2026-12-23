@@ -245,6 +245,24 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .cpath.is-list .cp-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cpath.is-list .cp-node:focus-visible b { outline: none; }
 
+/* Work: secondary case studies sit as compact rows (title and headline number). Opening one,
+   linking to it, or a persona pick shows it as a full card. */
+.case[data-tier="compact"]:not([open]):not(.is-pick) > summary { padding: 14px 20px; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 18px; }
+.case[data-tier="compact"]:not([open]):not(.is-pick) > summary .meta { margin-bottom: 2px; }
+.case[data-tier="compact"]:not([open]):not(.is-pick) > summary h3 { font-size: 1.0625rem; margin: 0; }
+.case[data-tier="compact"]:not([open]):not(.is-pick) > summary p, .case[data-tier="compact"]:not([open]):not(.is-pick) > summary .metric-row, .case[data-tier="compact"]:not([open]):not(.is-pick) > summary .tags,
+.case[data-tier="compact"]:not([open]):not(.is-pick) > summary .case-thumb, .case[data-tier="compact"]:not([open]):not(.is-pick) > summary .case-thumb-btn, .case[data-tier="compact"]:not([open]):not(.is-pick) > summary .shots-chip { display: none; }
+.case-key { display: none; max-width: 240px; font-size: .8125rem; line-height: 1.3; color: var(--muted); text-align: right; }
+.case-key b { font: 600 1.0625rem/1 var(--serif); color: var(--warm); }
+.case[data-tier="compact"]:not([open]):not(.is-pick) .case-key { display: block; }
+.case[data-tier="compact"]:not([open]):not(.is-pick) .plus { width: 30px; height: 30px; }
+.case-list > .case[data-tier="compact"]:not([open]):not(.is-pick) + .case[data-tier="compact"]:not([open]):not(.is-pick) { margin-top: -8px; }
+@media (max-width: 720px) {
+  .case[data-tier="compact"]:not([open]):not(.is-pick) > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .case[data-tier="compact"]:not([open]):not(.is-pick) .case-key { grid-row: 2; grid-column: 1; max-width: none; text-align: left; }
+  .case[data-tier="compact"]:not([open]):not(.is-pick) .plus { grid-row: 1 / span 2; grid-column: 2; }
+}
+
 /* Work: filter bar above the case studies */
 .chips[data-cases-filter] { margin-bottom: 0; }
 .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 20px; padding-top: 12px; border-top: 1px solid var(--line); min-height: 34px; font-variant-numeric: tabular-nums; }
