@@ -212,6 +212,11 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .cpath.is-ready:not(.is-list) li:hover .cp-tip, .cpath.is-ready:not(.is-list) li:focus-within .cp-tip { opacity: 1; transform: translate(-50%, 0); }
 .cpath.is-ready:not(.is-list) .start:hover .cp-tip, .cpath.is-ready:not(.is-list) .start:focus-within .cp-tip,
 .cpath.is-ready:not(.is-list) .end:hover .cp-tip, .cpath.is-ready:not(.is-list) .end:focus-within .cp-tip { transform: none; }
+.cpath.is-ready.is-stagger:not(.is-list) { height: 222px; }
+.cpath.is-ready.is-stagger:not(.is-list) .cp-svg, .cpath.is-ready.is-stagger:not(.is-list) ol { top: 48px; }
+.cpath.is-ready:not(.is-list) .cp-alt .cp-lbl b { bottom: calc(50% + 46px); }
+.cpath.is-ready:not(.is-list) .cp-alt .cp-yr { top: calc(50% + 46px); }
+.cpath.is-ready:not(.is-list) .cp-alt .cp-tip { top: 74px; }
 .cp-tip b { display: block; font-weight: 600; font-size: .8125rem; }
 .cp-tip .cp-what { display: block; opacity: .8; }
 .cp-tip .cp-role { display: block; margin-top: 4px; font-weight: 500; }
