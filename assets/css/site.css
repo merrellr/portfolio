@@ -1749,3 +1749,16 @@ footer.site .pa-mark { color: currentColor; }
   .hero h1 { font-size: clamp(3rem, 4.6vw, 4.25rem); max-width: 15ch; margin: 20px 0 20px; }
   .hero .lede { font-size: 1.125rem; margin-bottom: 26px; }
 }
+
+/* TLC: one type system. Labels that used the mono face now use Inter with tabular figures;
+   the Lab style keeps its monospace. */
+:root { --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+:root[data-style="lab"] { --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+.stat b, .metric b, .cp-yr, .lg-date, .when, .case-key b, .smap-grid text, .smap-panel, .hc-grid b, .role .when, .dates, time { font-variant-numeric: tabular-nums; }
+/* a number inside a caption stays inline (resume "26 years overall") */
+.stat span span, .stat b span { display: inline; margin: 0; font: inherit; color: inherit; }
+/* the Editorial preview matches the current default look */
+.mini-editorial { background: #fafafa; color: #0f172a; border-color: rgba(15, 23, 42, .1); }
+.mini-editorial .mh { font-family: "Inter", system-ui, sans-serif; font-weight: 600; letter-spacing: -.03em; }
+.mini-editorial em { color: #2563eb; font-style: normal; }
+.mini-editorial .mb { background: #2563eb; border-radius: 6px; }

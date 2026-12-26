@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=0a957ef6">
+<link rel="stylesheet" href="/assets/css/site.css?v=6acf45cb">
 <script src="/assets/js/prefs.js?v=58d8792d"></script>
 <script src="/assets/js/site.js?v=5fbd7b95" defer></script>
 <script src="/assets/js/consent.js?v=d8d885b5"></script>
@@ -43,33 +43,34 @@
   .op-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; max-width: 8.5in; margin: 24px auto 16px; padding: 0 16px; }
   .op-bar p { margin: 0; color: var(--muted); font-size: .9375rem; }
   .sheet {
-    --i: #16181d; --i2: #3d424c; --m: #6b707a; --l: #ddd6ca; --a: #0b7a64; --w: #c94a16;
+    --i: #0f172a; --i2: #475569; --m: #5f6b7d; --l: #e2e8f0; --a: #1d4ed8; --w: #0f172a;
     width: 8.5in; max-width: calc(100% - 24px); min-height: 11in; margin: 0 auto 48px; background: #fff; color: var(--i);
     padding: .4in .5in .36in; box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 16px 48px rgba(0,0,0,.12); border-radius: 4px;
     font: 400 9.1pt/1.35 "Inter", system-ui, sans-serif;
   }
   .sheet a { color: inherit; text-decoration: none; }
   .op-head { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; border-bottom: 2px solid var(--i); padding-bottom: 12pt; }
-  .op-head h1 { font: 500 27pt/1 "Fraunces", Georgia, serif; letter-spacing: -.02em; margin: 0 0 5pt; }
+  .op-head h1 { font: 600 26pt/1 "Inter", system-ui, sans-serif; letter-spacing: -.035em; margin: 0 0 5pt; }
   .op-title { font-weight: 600; color: var(--a); margin: 0 0 6pt; }
   .op-contact { color: var(--i2); font-size: 8.8pt; margin: 0; }
   .op-qr { text-align: center; font-size: 7pt; color: var(--m); width: 92px; }
   .op-qr svg { display: block; margin: 0 auto 3pt; }
   .op-summary { margin: 9pt 0 9pt; color: var(--i2); font-size: 9.5pt; }
-  .op-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--l); border-radius: 6px; margin-bottom: 11pt; }
+  .op-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--l); border-radius: 8px; background: #f8fafc; margin-bottom: 11pt; }
   .op-stats div { padding: 7pt 10pt; }
   .op-stats div + div { border-left: 1px solid var(--l); }
-  .op-stats b { display: block; font: 500 17pt/1.05 "Fraunces", Georgia, serif; color: var(--w); }
+  .op-stats b { display: block; font: 600 16pt/1.05 "Inter", system-ui, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--w); }
+  .op-stats span span, .op-stats b span { display: inline; margin: 0; font: inherit; color: inherit; }
   .op-stats span { font-size: 7.8pt; color: var(--m); line-height: 1.3; display: block; margin-top: 2pt; }
   .op-cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22pt; }
-  .sheet h2 { font: 600 7.6pt/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--a); margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 1px solid var(--l); }
+  .sheet h2 { font: 600 7.2pt/1 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--a); margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 1px solid var(--l); }
   .sheet h2 + * { margin-top: 0; }
   .sheet ul { margin: 0 0 10pt; padding-left: 1.05em; }
   .sheet li { margin: 0 0 3.2pt; }
   .sheet li b { font-weight: 600; }
   .op-career { list-style: none; padding: 0 !important; }
   .op-career li { display: grid; grid-template-columns: 50pt 1fr; gap: 6pt; margin-bottom: 2.6pt; }
-  .op-career .y { font: 500 7.6pt/1.6 "JetBrains Mono", monospace; color: var(--m); }
+  .op-career .y { font: 500 7.8pt/1.6 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--m); }
   .op-career small { display: block; color: var(--m); font-size: 8pt; }
   .op-tags { display: flex; flex-wrap: wrap; gap: 3.5pt; margin-bottom: 10pt; }
   .op-tags span { border: 1px solid var(--l); border-radius: 99px; padding: 1.5pt 6pt; font-size: 7.8pt; color: var(--i2); }
