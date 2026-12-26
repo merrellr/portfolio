@@ -1516,9 +1516,15 @@
       // Inset the first and last stops by half their label, so nothing clips at either edge.
       var half = function (li) { return Math.max($(".cp-lbl b", li).offsetWidth, $(".cp-yr", li).offsetWidth) / 2 + 4; };
       var x0 = Math.max(half(items[0]), 28), x1 = W - Math.max(half(items[n - 1]), 28);
+      // When neighbors' labels would touch, every other stop moves its name and years one line
+      // out, and the route rises more gently so the two lines stay apart.
+      var lw = items.map(function (li) { return Math.max($(".cp-lbl b", li).offsetWidth, $(".cp-yr", li).offsetWidth); });
+      var gap = (x1 - x0) / (n - 1), tight = lw.some(function (w, i) { return i && (w + lw[i - 1]) / 2 + 12 > gap; });
+      nav.classList.toggle("is-stagger", tight);
+      var rise = tight ? 20 : 46, wob = tight ? 3 : 6;
       var pts = items.map(function (li, i) {
         var t = i / (n - 1);
-        return { x: x0 + (x1 - x0) * t, y: 104 - 46 * t + 6 * Math.sin(t * Math.PI * 2) };
+        return { x: x0 + (x1 - x0) * t, y: 100 - rise * t + wob * Math.sin(t * Math.PI * 2) };
       });
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       svg.setAttribute("width", W); svg.setAttribute("height", H);
@@ -1534,6 +1540,7 @@
       items.forEach(function (li, i) {
         li.style.left = pts[i].x + "px"; li.style.top = pts[i].y + "px";
         li.classList.toggle("start", i === 0); li.classList.toggle("end", i === n - 1);
+        li.classList.toggle("cp-alt", tight && i % 2 === 1);
       });
     }
 
