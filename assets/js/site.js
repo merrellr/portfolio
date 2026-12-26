@@ -718,13 +718,13 @@
   var PERSONA_CONFIG = {
     "": {
       name: "the default view",
-      order: ["assessment", "datum", "guided-lms", "lucem", "vynca"],
+      order: ["assessment", "lucem", "vynca", "datum", "guided-lms"],
       habits: [],
       chips: null   // the questions written in index.html
     },
     search: {
       name: "executive search and recruiters",
-      order: ["vynca", "lucem", "guided-lms", "assessment", "datum"],
+      order: ["vynca", "lucem", "assessment", "guided-lms", "datum"],
       habits: ["compliance", "discovery"],
       chips: [
         "Has he built a product team from scratch?",
@@ -736,7 +736,7 @@
     },
     founders: {
       name: "founders and CEOs",
-      order: ["guided-lms", "assessment", "datum", "lucem", "vynca"],
+      order: ["guided-lms", "datum", "assessment", "lucem", "vynca"],
       habits: ["ai", "lean"],
       chips: [
         "How fast can he take an AI product from zero to launch?",
@@ -757,7 +757,7 @@
   function applyPersona(animate) {
     var key = currentPersona(), cfg = PERSONA_CONFIG[key];
     $$("button[data-lens]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lens") === key && key ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-lens") === key ? "true" : "false");
     });
     // Selected work: move the cards into this persona's order (the DOM order, so keyboard order matches).
     var list = $("[data-feature-list]");
