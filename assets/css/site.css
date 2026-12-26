@@ -1716,3 +1716,36 @@ a, .btn, .btn-link, .card, .chip, .icon-btn, .tag, .ledger a, .vseg-btn, .ask-su
   .flow li:nth-child(odd)::after, .flow li:nth-child(even):not(:last-child)::after { left: 30px; top: 100%; width: 1px; height: 10px; }
   .flow li:nth-child(n):last-child::after { display: none; }
 }
+
+/* Executive brief: role, constraint and outcome at the top of a case study */
+.case-body > .brief { grid-column: 1 / -1; }
+.brief { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid color-mix(in srgb, var(--line-2) 80%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--paper-2) 60%, transparent); }
+.brief > div { padding: 16px; border-left: 1px solid var(--line); }
+.brief > div:first-child { border-left: 0; }
+@media (min-width: 768px) { .brief > div { padding: 20px; } }
+.brief dt { font: 600 .6875rem/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.brief dd { margin: 0; font-size: .9063rem; line-height: 1.5; color: var(--ink-2); }
+.brief dd b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .brief { grid-template-columns: 1fr; }
+  .brief > div { border-left: 0; border-top: 1px solid var(--line); }
+  .brief > div:first-child { border-top: 0; }
+}
+
+/* Product Advisory mark: the Compass star with its blue north needle */
+.pa-mark { width: 16px; height: 16px; flex: none; color: var(--ink); vertical-align: -3px; margin-right: 7px; }
+.pa-mark .pa-needle { fill: var(--accent); }
+.pa-title { display: flex !important; align-items: center; }
+.pa-title .pa-mark { width: 20px; height: 20px; margin-right: 9px; }
+.pa-link { display: inline-flex; align-items: center; }
+footer.site .pa-mark { color: currentColor; }
+.pa-bridge { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px !important; font-size: .875rem; }
+.pa-bridge a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.pa-bridge a:hover { color: var(--ink); text-decoration: underline; }
+
+/* hero, tighter: a three line headline and a two or three line intro, so the visitor switch and buttons sit above the fold */
+@media (min-width: 1024px) {
+  .hero { padding: 56px 0 48px; }
+  .hero h1 { font-size: clamp(3rem, 4.6vw, 4.25rem); max-width: 15ch; margin: 20px 0 20px; }
+  .hero .lede { font-size: 1.125rem; margin-bottom: 26px; }
+}
