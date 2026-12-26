@@ -40,8 +40,10 @@
      Google Analytics records page views, outbound links and PDF opens on its
      own. These events cover what it can't see. Question text is never sent. */
   function track(name, params) {
+    // Privacy first: names and small fixed values only (a persona key, a mode, a chip's position),
+    // never what someone typed. Blocked or missing analytics is a no-op.
     try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) { /* never break the page */ }
-    if (window.PAEvent) window.PAEvent(name, params);
+    try { if (typeof window.PAEvent === "function") window.PAEvent(name, params); } catch (e) { /* never break the page */ }
   }
 
   /* ---------- toast ---------- */
@@ -389,12 +391,12 @@
   function bindAsk(box) {
     var form = $(".ask-form", box), input = $("input", form), out = $(".ask-out", box);
     var seq = 0;
-    function run(q) {
+    function run(q, via) {
       q = q.trim();
       if (!q) return;
       input.value = q;
       var mine = ++seq;
-      track("ask_question", { mode: ASK_ENDPOINT ? "ai" : "search" });
+      track("ask_question", { mode: ASK_ENDPOINT ? "ai" : "search", source: via || "typed", where: box.id === "ask" ? "home" : "corner" });
       search(q).then(function (r) {
         if (mine !== seq) return;
         var html = '<div class="ask-q">“' + esc(q) + '”</div>';
@@ -449,7 +451,7 @@
       });
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); run(input.value); });
-    $$(".ask-suggest button", box).forEach(function (b) { b.addEventListener("click", function () { run(b.textContent); }); });
+    $$(".ask-suggest button", box).forEach(function (b, i) { b.addEventListener("click", function () { track("ask_chip_click", { chip: i + 1, persona: currentPersona() || "default" }); run(b.textContent, "chip"); }); });
     input.addEventListener("focus", function () { buildIndex(); }, { once: true });
     box._run = run;
   }
@@ -797,8 +799,10 @@
   function initLens() {
     $$("button[data-lens]").forEach(function (b) {
       b.addEventListener("click", function () {
+        var from = currentPersona() || "default", to = b.getAttribute("data-lens") || "default";
         setPref("lens", b.getAttribute("data-lens"));
         applyPersona(true);
+        if (from !== to) track("persona_switch", { persona: to, from: from });
       });
     });
     if (!$("[data-persona-area]")) return;
