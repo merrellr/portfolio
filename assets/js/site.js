@@ -388,36 +388,50 @@
     }
   }
   /* One Ask box (its form, answers and suggested questions): the one on Home, and Compass in the corner of every page. */
-  function bindAsk(box) {
+  function bindAsk(box, chatRoot) {
     var form = $(".ask-form", box), input = $("input", form), out = $(".ask-out", box);
-    var seq = 0;
+    var seq = 0, chat = !!chatRoot;
+    /* chat (the corner panel): once a question is asked the intro and the suggested questions go, each question and
+       answer stacks like a conversation, and the box sits at the bottom for the next question. */
+    function put(html) {
+      if (!chat) { out.innerHTML = html; out.scrollTop = 0; return out; }
+      chatRoot.classList.add("cw-chat");
+      var turn = document.createElement("div");
+      turn.className = "ask-turn"; turn.innerHTML = html;
+      out.appendChild(turn);
+      out.scrollTop = turn.offsetTop - out.offsetTop;
+      return turn;
+    }
     function run(q, via) {
       q = q.trim();
       if (!q) return;
-      input.value = q;
+      input.value = chat ? "" : q;
       var mine = ++seq;
       track("ask_question", { mode: ASK_ENDPOINT ? "ai" : "search", source: via || "typed", where: box.id === "ask" ? "home" : "corner" });
       search(q).then(function (r) {
         if (mine !== seq) return;
-        var html = '<div class="ask-q">“' + esc(q) + '”</div>';
+        var html = '<div class="ask-q">' + (chat ? esc(q) : '“' + esc(q) + '”') + '</div>';
         if (!r.results.length) {
-          out.innerHTML = html + '<p class="muted">Nothing on the site answers that directly. <a href="mailto:' + EMAIL + '">Ask Robert by email</a>.</p>';
+          put(html + '<p class="muted">Nothing on the site answers that directly. <a href="mailto:' + EMAIL + '">Ask Robert by email</a>.</p>');
           // noted (the question only) on the "Unanswered questions" tab, so the gap can be filled
           if (ASK_ENDPOINT) fetch(ASK_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "unanswered", q: q }) }).catch(function () {});
           return;
         }
         if (ASK_ENDPOINT) html += '<div class="ask-answer" aria-busy="true"><span class="ask-ai">Compass</span><p class="ask-thinking">Reading the sections below…</p></div>';
-        html += '<div class="ask-src-label">' + (ASK_ENDPOINT ? "Sources" : "Most relevant sections") + "</div>";
-        html += r.results.map(function (d, i) {
+        var hits = r.results.map(function (d, i) {
           return '<a class="ask-hit" href="' + clean(d.url) + '"><small>' + (ASK_ENDPOINT ? "[" + (i + 1) + "] " : "") + esc(d.kind) + '</small><b>' + esc(d.title) + '</b><p>' + snippet(d.text, r.terms) + '</p></a>';
         }).join("");
-        out.innerHTML = html;
-        out.scrollTop = 0;
-        if (ASK_ENDPOINT) aiAnswer(q, r.results, mine);
+        var label = ASK_ENDPOINT ? "Sources" : "Most relevant sections";
+        // in the chat the sources fold away under the answer; the numbered citations still link straight to them
+        html += chat ? '<details class="ask-srcs"' + (ASK_ENDPOINT ? "" : " open") + '><summary>' + label + " (" + r.results.length + ")</summary>" + hits + "</details>"
+          : '<div class="ask-src-label">' + label + "</div>" + hits;
+        var turn = put(html);
+        if (ASK_ENDPOINT) aiAnswer(q, r.results, mine, turn);
       });
     }
-    function aiAnswer(q, results, mine) {
-      var box2 = $(".ask-answer", out);
+    function aiAnswer(q, results, mine, turn) {
+      var box2 = $(".ask-answer", turn);
+      var stale = function () { return !chat && mine !== seq; };   // in a chat every answer keeps its own place
       fetch(ASK_ENDPOINT, {
         method: "POST",
         // text/plain keeps this a "simple" request, which Apps Script accepts without a CORS preflight
@@ -428,12 +442,12 @@
           sources: results.map(function (d) { return { url: d.url, title: d.title, text: d.text.slice(0, 1600) }; })
         })
       }).then(function (res) { return res.json(); }).then(function (data) {
-        if (mine !== seq || !box2) return;
+        if (stale() || !box2) return;
         box2.removeAttribute("aria-busy");
         track("ask_answer", { outcome: data && data.ok ? "answered" : (data && data.error) || "error" });
         if (data && data.ok && data.answer) {
           box2.innerHTML = '<span class="ask-ai">Compass</span>' + renderAnswer(data.answer, results) +
-            '<p class="ask-fine">Written by AI from the sections below. Check the linked sources for the detail.</p>' +
+            '<p class="ask-fine">Written by AI from ' + (chat ? "the sources under this answer" : "the sections below") + '. Check the linked sources for the detail.</p>' +
             '<button type="button" class="ask-share">Copy a link to this question</button>';
           $(".ask-share", box2).addEventListener("click", function () {
             copyText(askLink(q), "Link copied. It opens this page and asks the question");
@@ -445,7 +459,7 @@
             : "The AI answer isn't available right now. The most relevant sections are below.") + "</p>";
         }
       }).catch(function () {
-        if (mine !== seq || !box2) return;
+        if (stale() || !box2) return;
         box2.removeAttribute("aria-busy");
         box2.innerHTML = '<p class="ask-fine">The AI answer isn\'t available right now. The most relevant sections are below.</p>';
       });
@@ -454,6 +468,7 @@
     $$(".ask-suggest button", box).forEach(function (b, i) { b.addEventListener("click", function () { track("ask_chip_click", { chip: i + 1, persona: currentPersona() || "default" }); run(b.textContent, "chip"); }); });
     input.addEventListener("focus", function () { buildIndex(); }, { once: true });
     box._run = run;
+    box._reset = function () { seq++; out.innerHTML = ""; input.value = ""; if (chatRoot) chatRoot.classList.remove("cw-chat"); input.focus(); };
   }
 
   /* ---------- Compass in the corner ----------
@@ -473,7 +488,7 @@
     var panel = document.createElement("div");
     panel.className = "cw-panel"; panel.id = "cwPanel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask Compass");
-    panel.innerHTML = '<div class="cw-head"><span class="cw-title">' + CMARK + '<b>Compass</b></span><button type="button" class="cw-x" aria-label="Close Compass">&times;</button></div>' +
+    panel.innerHTML = '<div class="cw-head"><span class="cw-title">' + CMARK + '<b>Compass</b></span><span class="cw-acts"><button type="button" class="cw-new" hidden>New chat</button><button type="button" class="cw-x" aria-label="Close Compass">&times;</button></span></div>' +
       '<p class="cw-intro">Ask about Robert\'s experience. Compass answers from the case studies and roles on this site, with links to the sections it used.</p>' +
       '<div class="ask-box cw-ask"><form class="ask-form" role="search"><input type="search" placeholder="e.g. Has he integrated with Epic?" aria-label="Ask a question about Robert\'s experience"><button class="btn" type="submit">Ask</button></form>' +
       '<div class="ask-suggest">' + chips.map(function (c) { return '<button type="button">' + c + "</button>"; }).join("") + "</div>" +
@@ -481,7 +496,10 @@
     document.body.appendChild(panel);
     document.body.appendChild(fab);
     var box = $(".cw-ask", panel);
-    bindAsk(box);
+    bindAsk(box, panel);
+    var newBtn = $(".cw-new", panel);
+    new MutationObserver(function () { newBtn.hidden = !panel.classList.contains("cw-chat"); }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+    newBtn.addEventListener("click", function () { box._reset(); track("compass_corner_new"); });
     function show(on, q) {
       panel.hidden = !on;
       fab.setAttribute("aria-expanded", on ? "true" : "false");

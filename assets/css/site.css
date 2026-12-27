@@ -1359,6 +1359,20 @@ body:has(.consent:not([hidden])) .cw-panel, body:has(.shared-bar:not([hidden])) 
   .cw-fab { right: 12px; width: 52px; height: 52px; }
   .cw-panel { right: 8px; left: 8px; width: auto; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); max-height: calc(100vh - 100px); }
 }
+/* After the first question the panel is a chat: answers stack, the box sits at the bottom, the intro and suggestions go */
+.cw-acts { display: inline-flex; align-items: center; gap: 4px; }
+.cw-new { font: inherit; font-size: .8125rem; font-weight: 600; border: 1px solid var(--line-2); background: transparent; color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.cw-new:hover { border-color: var(--accent); }
+.cw-new:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.cw-new[hidden] { display: none; }
+.cw-panel.cw-chat .cw-intro, .cw-panel.cw-chat .ask-suggest { display: none; }
+.cw-panel.cw-chat .ask-out { order: 1; }
+.cw-panel.cw-chat .ask-form { order: 2; margin-top: 8px; }
+.ask-turn + .ask-turn { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+.ask-turn .ask-q { margin-left: auto; width: fit-content; max-width: 88%; padding: 8px 14px; border-radius: 16px 16px 4px 16px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.ask-srcs { margin-top: 8px; }
+.ask-srcs > summary { cursor: pointer; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 0; }
+.ask-srcs > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 @media print { .cw-fab, .cw-panel { display: none !important; } }
 
 /* ---------- Home: career by sector (sector timeline) ----------
