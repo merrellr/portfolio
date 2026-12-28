@@ -576,7 +576,7 @@
     { g: "Do", t: "Toggle light / dark", i: "◐", run: toggleTheme },
     { g: "Do", t: "Send Robert a message", i: "✉", run: function () { location.href = "/contact"; } },
     { g: "Make it yours", t: "Open all preferences", i: "⚙", run: function () { location.href = "/preferences"; } },
-    { g: "Do", t: "Print the one-pager", i: "⎙", run: function () { location.href = "/one-pager"; } },
+    { g: "Do", t: "Print the one pager", i: "⎙", run: function () { location.href = "/one-pager"; } },
     { g: "Make it yours", t: "Style: Editorial", i: "Aa", run: function () { setPref("style", "editorial"); } },
     { g: "Make it yours", t: "Style: Boardroom", i: "Aa", run: function () { setPref("style", "boardroom"); } },
     { g: "Make it yours", t: "Style: Lab", i: "Aa", run: function () { setPref("style", "lab"); } }
