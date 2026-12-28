@@ -1,0 +1,21 @@
+# Indexability and route checks (tests/indexability.test.mjs): sitemap addresses are real public pages, robots.txt
+# names this host's sitemap, old links redirect in one hop, and removed routes stay removed.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/indexability.test.mjs
