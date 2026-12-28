@@ -1709,11 +1709,6 @@ a, .btn, .btn-link, .card, .chip, .icon-btn, .tag, .ledger a, .vseg-btn, .ask-su
 #ask-section .ask-note { color: #94a3b8; }
 #ask-section .btn.ghost, #ask-section .linklike { color: #e2e8f0; background: transparent; border-color: rgba(255, 255, 255, .2); }
 
-/* contact: an optional portrait beside the intro (the home page has none) */
-.page-intro { display: flex; gap: 24px; align-items: flex-start; }
-.portrait { flex: none; width: 96px; height: 96px; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-2); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); margin-top: 6px; }
-@media (min-width: 768px) { .portrait { width: 128px; height: 128px; } }
-@media (max-width: 560px) { .page-intro { flex-direction: column; gap: 16px; } }
 
 @media (prefers-reduced-motion: reduce) {
   a, .btn, .btn-link, .btn-link span, .card, .chip, .icon-btn, .tag, .ledger a, .vseg-btn, .ask-suggest button, .smap-wrap > summary::after { transition: none !important; }
