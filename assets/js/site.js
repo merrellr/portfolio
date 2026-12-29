@@ -91,7 +91,12 @@
     if (menu) menu.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       menu.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var first = $(".nav-links a"); if (first) first.focus(); }   // the links come before the button, so start there
     });
+    // keyboard: Escape closes the open menu and returns to the Menu button; tabbing out of it closes it too
+    var closeMenu = function (back) { if (!nav.classList.contains("open")) return; nav.classList.remove("open"); if (menu) { menu.setAttribute("aria-expanded", "false"); if (back) menu.focus(); } };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) closeMenu(true); });
+    nav.addEventListener("focusout", function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeMenu(false); });
     $$("[data-action]").forEach(function (b) {
       b.addEventListener("click", function (e) {
         var a = b.getAttribute("data-action");
