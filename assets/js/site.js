@@ -1287,7 +1287,7 @@
         pic.alt = im ? im.alt : "";
         st.setAttribute("href", a.getAttribute("href"));
         st.setAttribute("data-at", String(at));
-        st.setAttribute("aria-label", "Enlarge screenshot " + (at + 1) + " of " + list.length);
+        // named by what it shows (the picture's description, then Enlarge); the caption below says which of how many
         cap.textContent = (at + 1) + " of " + list.length + ": " + text(a);
         $$(".carousel-dot", dots).forEach(function (d, k) { d.setAttribute("aria-current", k === at ? "true" : "false"); });
         var n = list[(at + 1) % list.length];   // load the next one so the click is instant
