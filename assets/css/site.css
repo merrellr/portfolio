@@ -226,7 +226,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .cp-tip b { display: block; font-weight: 600; font-size: .8125rem; }
 .cp-tip .cp-what { display: block; opacity: .8; }
 .cp-tip .cp-role { display: block; margin-top: 4px; font-weight: 500; }
-.cp-tip .cp-n { display: block; margin-top: 4px; font: 500 .6875rem var(--mono); opacity: .8; }
+.cp-tip .cp-n { display: block; margin-top: 4px; font: 500 .6875rem var(--mono); }
 /* states: hover and focus, open case (is-cur), active filter (is-active, with a ring) */
 .cpath .cp-node:hover .cp-lbl b, .cpath.is-ready .cp-node:hover .cp-lbl b, .cpath.is-ready li.is-cur .cp-lbl b { color: var(--accent); background: var(--accent-soft); }
 .cpath .cp-node:hover .cp-dot { transform: scale(1.15); background: var(--accent); }
@@ -432,7 +432,7 @@ a.cite:hover { border-color: var(--accent); }
 }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.chip .n { font: 500 0.6875rem var(--mono); opacity: .6; margin-left: 4px; }
+.chip .n { font: 500 0.6875rem var(--mono); opacity: .85; margin-left: 4px; }
 [hidden] { display: none !important; }
 
 /* ---------- case studies ---------- */
@@ -492,7 +492,7 @@ a.cite:hover { border-color: var(--accent); }
 .role .when b { display: block; color: var(--ink); font: 600 0.9375rem var(--sans); margin-bottom: 4px; }
 .role h3 { font-size: 1.3125rem; margin-bottom: 4px; }
 .role .org { color: var(--accent); font-weight: 500; margin-bottom: 10px; }
-.role .org a { text-decoration: none; }
+.role .org a { text-decoration: none; display: inline-block; padding: 3px 0; }
 .role p { color: var(--ink-2); }
 .role ul { color: var(--ink-2); }
 .role .tags { margin-top: 16px; }
@@ -565,7 +565,7 @@ a.cite:hover { border-color: var(--accent); }
 footer.site { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
 footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 footer.site nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-footer.site a { text-decoration: none; }
+footer.site a, footer.site .linklike { text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }   /* 24px to tap */
 
 footer.site .linklike { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 footer.site .linklike:hover { color: var(--ink); }
@@ -892,7 +892,7 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
 .persona-label { font: 500 .875rem var(--sans); color: var(--muted); }
 .persona-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .persona .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
-.persona-reset { font-size: .8125rem; opacity: .85; }
+.persona-reset { font-size: .8125rem; }
 :root:not([data-lens]) .persona-share { display: none; }
 .persona-share { font-size: .8125rem; color: var(--muted); border: 0; background: none; padding: 4px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .persona-area.persona-in { animation: personaIn .2s ease; }
@@ -1091,7 +1091,7 @@ code { font: .875em var(--mono); background: var(--paper-2); padding: 1px 5px; b
     display: flex; align-items: center; background: color-mix(in srgb, var(--card) 94%, var(--cat)); border-bottom: 1px solid var(--line);
     font-size: 1rem; line-height: 1.5; color: var(--ink); opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .25s; pointer-events: none; }
   .card.art:hover .art-desc, .card.art:focus-visible .art-desc { opacity: 1; transform: none; }
-  .art-read { opacity: .7; } .card.art:hover .art-read { opacity: 1; color: var(--accent); }
+  .card.art:hover .art-read { color: var(--accent); }
 }
 .card.art.picked { box-shadow: 0 0 0 3px var(--cat), var(--shadow); }
 .pick-badge { position: absolute; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;

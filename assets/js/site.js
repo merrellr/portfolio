@@ -1215,24 +1215,22 @@
       var th = $("summary .case-thumb", c), all = $$(".case-body .shot", c);
       if (!th || !all.length) return;
       var src = th.getAttribute("src"), first = all.filter(function (a) { return a.getAttribute("href") === src; })[0] || all[0];
-      var title = (($("h3", c) || {}).textContent || "this case study").trim();
       var n = all.length + " screenshots";
       var show = function (e, from) { e.preventDefault(); e.stopPropagation(); open(first, from); };
       var w = document.createElement("span");
-      w.className = "case-thumb-btn"; w.tabIndex = 0;
-      w.setAttribute("role", "button"); w.setAttribute("aria-label", "See " + n + " from " + title);
+      // A mouse shortcut. Inside the summary (itself the expand control) a second control would be nested, so it is
+      // hidden from the keyboard and screen readers; opening the case lists every screenshot as a link.
+      w.className = "case-thumb-btn"; w.setAttribute("aria-hidden", "true");
       th.parentNode.insertBefore(w, th); w.appendChild(th);
       var badge = document.createElement("span");
       badge.className = "case-thumb-badge"; badge.setAttribute("aria-hidden", "true");
       badge.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M5 11l2.5-3 2 2 1.5-1.5L13 11"/></svg>' + n;
       w.appendChild(badge);
       w.addEventListener("click", function (e) { show(e, w); });
-      w.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") show(e, w); });
       var tags = $("summary .tags", c);
       if (tags) {
-        var chip = document.createElement("button");
-        chip.type = "button"; chip.className = "tag shots-chip";
-        chip.setAttribute("aria-label", "See " + n + " from " + title);
+        var chip = document.createElement("span");
+        chip.className = "tag shots-chip"; chip.setAttribute("aria-hidden", "true");   // a mouse and touch shortcut, as above
         chip.innerHTML = badge.innerHTML;
         chip.addEventListener("click", function (e) { show(e, chip); });
         tags.appendChild(chip);
