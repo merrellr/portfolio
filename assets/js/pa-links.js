@@ -52,6 +52,7 @@
     if (e.type !== "click" && e.type !== "auxclick") return;
     if (e.type === "auxclick" && e.button !== 1) return;
     var href = a.getAttribute("href") || "";
+    if (/^(blob|data):/i.test(href)) return;   // a file built in the page: the code that builds it reports it
     if (/^mailto:/i.test(href)) return send("advisory_inquiry", { asset: assetOf(a), via: "email" });
     if (!u) return;
     var file = u.pathname.split("/").pop();
