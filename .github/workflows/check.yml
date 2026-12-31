@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # visible text has no hyphens, en dashes or em dashes (file:line for each one)
+      - run: node scripts/check_zero_dashes.mjs
       - run: node tests/indexability.test.mjs
       - name: Install Playwright, Chromium and axe-core
         run: |
