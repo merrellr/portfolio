@@ -66,7 +66,7 @@
      - Errors in the page are recorded, so a broken page shows up before someone has to report it. */
   var POSTHOG_KEY = 'phc_AaB4m6YugNZr7NzSWm5S5UshH2HiSudnPztfa5Tkia2k';                              // the project key from PostHog (starts phc_). Public by design. Empty: off.
   var POSTHOG_HOST = 'https://us.i.posthog.com';     // the EU cloud is https://eu.i.posthog.com
-  var PH_KEEP = ['course', 'lesson', 'src', 'who', 'call', 'tool'];
+  var PH_KEEP = ['course', 'lesson', 'src', 'who', 'call', 'tool', 'host', 'asset'];
   // Text hidden in session replays: names, emails and personal details, wherever they appear.
   var PH_MASK = '[data-ph-mask], .pa-acct-who, .home-hello, #profileName, #profileEmail, #detailsView, #signinList';
   var PH_URL_PROPS = ['$current_url', '$referrer', '$initial_referrer', '$initial_current_url', '$session_entry_url', '$session_entry_referrer'];
